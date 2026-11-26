@@ -1,0 +1,173 @@
+"""
+Dhavni FastAPI Application Server
+---------------------------------
+Serves the interactive single-page web prototype and provides REST APIs
+for adaptive turn-taking calculation, Speech-Effort telemetry, and clinical SOAP generation.
+
+Zero Secret Keys Guarantee:
+  - Boots immediately without any third-party API keys (OpenAI, Google, etc.).
+  - Evaluators can run `docker compose up` and access full functionality at http://localhost:8000.
+"""
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, Field
+from typing import List, Dict, Any, Optional
+import os
+import pathlib
+
+from app.endpointing import DhavniEndpointingEngine
+from app.telemetry import SpeechEffortAnalyzer
+from app.triage import ClinicalTriageEngine
+
+# Application definition
+app = FastAPI(
+    title="Dhavni API",
+    description="Adaptive Breath-Aware Turn-Taking & Clinical Speech-Effort Engine for Indian Healthcare",
+    version="1.0.0"
+)
+
+# Shared Core Engines
+endpointing_engine = DhavniEndpointingEngine()
+telemetry_analyzer = SpeechEffortAnalyzer()
+triage_engine = ClinicalTriageEngine()
+
+# Paths
+BASE_DIR = pathlib.Path(__file__).parent.parent.resolve()
+STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ==================== PYDANTIC DATA SCHEMAS ====================
+
+class EndpointingRequest(BaseModel):
+    partial_transcript: str = Field(default="", description="Recognized speech so far")
+    speech_effort_index: float = Field(default=0.0, ge=0.0, le=100.0)
+    speaker_role: str = Field(default="patient", description="'patient' or 'asha'")
+    observed_pauses_ms: Optional[List[float]] = Field(default=None)
+
+
+class TimelineEvent(BaseModel):
+    type: str = Field(description="'speech' or 'pause'")
+    duration_ms: float = Field(ge=0, description="Duration in milliseconds")
+    text: Optional[str] = Field(default="", description="Text spoken during interval")
+    is_cough: Optional[bool] = Field(default=False)
+
+
+class TelemetryRequest(BaseModel):
+    events: List[TimelineEvent]
+
+
+class SoapRequest(BaseModel):
+    patient_name: str = Field(default="Kamla Devi")
+    patient_age: int = Field(default=68)
+    patient_gender: str = Field(default="Female")
+    transcript_native: str
+    transcript_en: str
+    telemetry: Dict[str, Any]
+    language: str = Field(default="hi")
+
+
+# ==================== API ENDPOINTS ====================
+
+@app.api_route("/api/health", methods=["GET", "HEAD"])
+def health_check() -> Dict[str, Any]:
+    """Health check ensuring zero-key standalone functionality."""
+    return {
+        "status": "online",
+        "service": "Dhavni Voice Agent",
+        "team": "Team Dhvani",
+        "version": "1.0.0",
+        "zero_keys_required": True,
+        "mode": "standalone_browser_and_api"
+    }
+
+
+@app.post("/api/endpointing/calculate")
+def calculate_endpointing(req: EndpointingRequest) -> Dict[str, Any]:
+    """Calculates live adaptive wait threshold based on P90, syntax, and effort."""
+    if req.observed_pauses_ms:
+        for p in req.observed_pauses_ms:
+            endpointing_engine.record_pause(p, speaker_role=req.speaker_role)
+
+    result = endpointing_engine.compute_wait_threshold(
+        partial_transcript=req.partial_transcript,
+        speech_effort_index=req.speech_effort_index,
+        speaker_role=req.speaker_role
+    )
+    return result
+
+
+@app.post("/api/endpointing/reset")
+def reset_endpointing() -> Dict[str, str]:
+    """Clears learned pause baselines between speakers."""
+    endpointing_engine.reset_baseline()
+    return {"message": "Learned speaker baseline successfully reset to default."}
+
+
+@app.post("/api/telemetry/analyze")
+def analyze_telemetry(req: TelemetryRequest) -> Dict[str, Any]:
+    """Computes objective Speech-Effort Index and acoustic metrics from timeline."""
+    raw_events = [ev.model_dump() for ev in req.events]
+    return telemetry_analyzer.analyze_timeline(raw_events)
+
+
+@app.post("/api/triage/generate-soap")
+def generate_soap(req: SoapRequest) -> Dict[str, Any]:
+    """Generates structured clinical SOAP note and FHIR ClinicalImpression resource."""
+    return triage_engine.generate_soap_note(
+        patient_name=req.patient_name,
+        patient_age=req.patient_age,
+        patient_gender=req.patient_gender,
+        transcript_native=req.transcript_native,
+        transcript_en=req.transcript_en,
+        telemetry=req.telemetry,
+        language=req.language
+    )
+
+
+@app.get("/api/presets")
+def get_presets() -> Dict[str, Any]:
+    """Provides benchmark presets for the three-lane comparison demo."""
+    return {
+        "kamla": {
+            "name": "Kamla Devi (68)",
+            "scenario": "Severe exertional chest pain and breathlessness for 3 nights.",
+            "timeline": [
+                {"type": "speech", "text": "Teen din se", "duration_ms": 1200},
+                {"type": "pause", "duration_ms": 1100},
+                {"type": "speech", "text": "seene mein dard", "duration_ms": 1500},
+                {"type": "pause", "duration_ms": 2500},  # Mid-sentence breath pause
+                {"type": "speech", "text": "aur saans phoolti hai", "duration_ms": 1600},
+                {"type": "pause", "duration_ms": 900},
+                {"type": "speech", "text": "chalne par", "duration_ms": 900},
+                {"type": "pause", "duration_ms": 3200, "is_final": True}  # Terminal silence
+            ]
+        },
+        "fluent": {
+            "name": "Fluent Speaker",
+            "scenario": "Rapid conversational speech with pauses under 450 ms.",
+            "timeline": [
+                {"type": "speech", "text": "Mera naam Ramesh Kumar hai", "duration_ms": 1400},
+                {"type": "pause", "duration_ms": 350},
+                {"type": "speech", "text": "mujhe dawai ka parcha renewal karwana hai", "duration_ms": 1800},
+                {"type": "pause", "duration_ms": 2600, "is_final": True}
+            ]
+        }
+    }
+
+
+# ==================== STATIC FRONTEND SERVING ====================
+
+# Serve static directory if index.html exists
+if (STATIC_DIR / "index.html").exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @app.api_route("/", methods=["GET", "HEAD"])
+    def serve_frontend():
+        return FileResponse(STATIC_DIR / "index.html")
+elif (BASE_DIR / "index.html").exists():
+    @app.api_route("/", methods=["GET", "HEAD"])
+    def serve_root_frontend():
+        return FileResponse(BASE_DIR / "index.html")

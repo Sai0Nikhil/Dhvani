@@ -1,0 +1,12 @@
+services:
+  dhavni:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dhavni-app
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - ZERO_KEYS_MODE=true
+    restart: unless-stopped
