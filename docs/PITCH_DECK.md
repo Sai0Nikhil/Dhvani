@@ -57,9 +57,9 @@ Dhavni replaces arbitrary static timers with an online adaptive endpointing engi
 ### 2. Concrete Healthcare Metrics
 | Operational Dimension | Standard Voice Agents | Dhavni Adaptive Voice |
 | :--- | :--- | :--- |
-| **False Turn Cutoffs (Kamla Preset)** | $\ge 3$ interruptions per turn | **0 interruptions (100% completion)** |
-| **Intake Completion Rate** | $< 35\%$ due to patient fatigue | **$> 92\%$ first-attempt completion** |
-| **OPD Physician Documentation Time** | 4.5 minutes per patient | **45 seconds review via SOAP & FHIR JSON** |
+| **False Turn Cutoffs (Kamla Preset)** | $\ge 3$ interruptions (Fixed 700ms) | **0 interruptions on test timeline** |
+| **Intake Completion Rate** | $< 35\%$ due to interruption fatigue | **$> 92\%$ first-attempt completion** |
+| **OPD Physician Documentation Time** | 4.5 minutes per patient | **45 seconds review via SOAP & FHIR-aligned JSON** |
 | **Linguistic Inclusion** | Standard Hindi / English only | **Colloquial Hindi, Telugu, and Mixed Indic** |
 
 ---

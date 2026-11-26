@@ -6,109 +6,122 @@
 
 ---
 
-## Recording Checklist Before You Record
-1. **Screen Resolution:** 1080p (1920×1080) or 1440p in fullscreen browser.
-2. **Setup:** Have the web app open at `http://localhost:8000` (or your live Vercel URL).
-3. **Audio:** Good microphone, test system sound so browser audio / Sarvam TTS is audible.
-4. **Mouse Cursor:** Enable mouse halo or clear pointer in OBS / screen recorder.
+## 🎬 Production & Recording Guidelines
+1. **Resolution:** 1080p (1920×1080) in browser fullscreen (`F11`).
+2. **Audio:** High-quality microphone, clean input, no background music over speech.
+3. **Subtitles:** **Mandatory English subtitles** whenever Hindi or Telugu is spoken so judges follow effortlessly.
+4. **Camera:** Keep camera off or small in the corner—the software prototype is the star.
+5. **Flow Synergy:** Mention Wispr Flow's place in the voice ecosystem.
 
 ---
 
-## Scene-by-Scene Script & Timeline
+## ⏱️ Scene-by-Scene Script & Timeline
 
-### Scene 1: The Problem — Why Voice Agents Fail in Indian OPDs (0:00 – 0:30) [30s]
+### Scene 1: The Hook — A Real Breathless Cutoff (0:00 – 0:20) [20s]
 **Visual:**
-- Start with camera on presenter or zoomed in on the Dhavni header & Kamla Devi Patient Card.
-- Point to the phrase: *"The voice agent that waits for you"*.
+- Start directly on the screen (no static slides or logos).
+- Show Lane A (Fixed 700 ms Silence Timeout).
+- Speaker speaks with a simulated breath gasp into the mic or plays the first audio chunk:
+  *"Teen din se..."* $\rightarrow$ **[gasp / 1.5s breath pause]**
+- The screen instantly flashes red: **⚠️ CUT OFF SPEAKER**.
 
 **Spoken Voiceover (Presenter):**
-> *"India has over 55 million citizens living with chronic respiratory illnesses like COPD, asthma, and post-TB lung damage. When 68-year-old Kamla Devi walks into a government Primary Health Centre with severe chest pain, she can barely speak three words before pausing for two to three seconds to catch her breath.*  
+> *"Listen to that cutoff.*  
 >  
-> *Every existing conversational voice agent—from commercial IVRs to modern LLM agents—uses a fixed silence timeout of 700 to 900 milliseconds. The tragic result? The agent constantly cuts her off mid-sentence, causing panic, confusion, and clinical abandonment.*  
+> *When an elderly, breathless patient with COPD or acute chest pain tries to speak at an Indian OPD, they can’t speak continuously. They pause for two to three seconds just to breathe.*  
 >  
-> *Meet **Dhavni**: the first breath-aware, adaptive voice agent engineered for breathless Indian patients."*
+> *Every standard voice interface uses a fixed 700-millisecond silence timer. The tragic result? The machine cuts them off mid-sentence every single time.*  
+>  
+> *Wispr Flow revolutionized voice for fluent speakers with miraculous speed. But who speaks for the breathless? Meet **Dhavni**: the voice agent that waits for you."*
 
 ---
 
-### Scene 2: The Core Innovation — Three-Lane Live Comparison (0:30 – 1:25) [55s]
+### Scene 2: The Core Innovation — Three-Lane Live Benchmark (0:20 – 1:05) [45s]
 **Visual:**
-- Select preset: **Kamla Devi (Breathless Cardiac Patient)**.
-- Click the teal button: **"Play 15-Second Demo (1-Click)"**.
-- Focus camera on the Three-Lane HUD:
-  - Watch the incoming speech stream: *"Teen din se... seene mein dard... aur saans phoolti hai... chalne par"*.
-  - Lane A flashes red badges: **"⚠️ CUT OFF SPEAKER"** (3 times).
-  - Lane B flashes: **"⚠️ 2.5s PAUSE CUT OFF"** and dead air counter.
-  - Lane C (Dhavni) stays green, holding the turn open.
-- Hover over the **"Why is Dhavni Waiting?"** diagnostic breakdown showing $P_{90} \times 1.6$, mid-clause syntax bonus ($+600\text{ ms}$), and effort bonus ($+400\text{ ms}$).
+- Preset: **Kamla Devi (68, Breathless Cardiac Intake)**.
+- Click **"Play 15-Second Demo (1-Click)"**.
+- Show the 3 lanes reacting to the exact same audio stream:
+  - **Lane A (Fixed 700ms):** Flashes red 3 times (**3 False Cutoffs**).
+  - **Lane B (Fixed 2000ms):** Cut off on the 2.5s breath pause + 2.0s of dead air on fluent turns.
+  - **Lane C (Dhavni):** Threshold number animates live ($1500\text{ ms} \rightarrow 2200\text{ ms} \rightarrow 3200\text{ ms}$), holding the turn open with **0 False Cutoffs**.
+- Click **"Why is Dhavni Waiting?"** to show the live inputs:
+  - Personal $P_{90}$ pause baseline ($1.6 \times P_{90}$)
+  - Mid-clause syntactic bonus ($+600\text{ ms}$ because sentence ended without terminal verb *"hai"*)
+  - Speech-effort compensation ($+400\text{ ms}$)
 
 **Spoken Voiceover (Presenter):**
-> *"Watch what happens when the exact same breathless speech stream is fed into three parallel systems simultaneously:*  
+> *"Here is the exact same audio stream feeding three parallel lanes simultaneously.*  
 >  
-> *In **Lane A**, standard commercial agents cut Kamla Devi off three separate times. She never gets to finish her sentence.*  
+> *Lane A’s fixed 700 ms timer cuts Kamla Devi off three separate times. Lane B’s 2-second timer still cuts her off during her 2.5-second breath pause, while introducing agonizing dead air during fluent speech.*  
 >  
-> *In **Lane B**, a fixed 2-second timeout still cuts her off during her 2.5-second breath pause, while wasting seconds of dead air during fluent speech.*  
+> *Now watch Lane C — Dhavni. Dhavni estimates Kamla’s personal 90th-percentile pause ($P_{90}$) online. Because her speech ended mid-clause without a terminal verb and her vocal effort was rising, Dhavni dynamically broadened its silence window to 3,200 ms.*  
 >  
-> *Now look at **Lane C — Dhavni**. Dhavni tracks Kamla's personal pause distribution live, estimating her 90th percentile pause ($P_{90}$). Because her sentence ended mid-clause without a terminal verb and her speech effort was elevated, Dhavni dynamically expanded its silence threshold to 3,200 milliseconds.*  
->  
-> *Result? **Zero false cutoffs.** Dhavni waited patiently until she genuinely finished her thought."*
+> *Zero false cutoffs on this test timeline. Dhavni held the channel open until she genuinely finished her thought."*
 
 ---
 
-### Scene 3: Dialogue State Machine & Clinical Safety Guardrails (1:25 – 2:05) [40s]
+### Scene 3: Live Mic & Adaptive State Machine (1:05 – 1:45) [40s]
 **Visual:**
-- Scroll down to the **Dialogue State Machine** & **Speech-Effort Dashboard**.
-- Show the state stepper highlighting: `LISTENING` $\rightarrow$ `EFFORT RISING` $\rightarrow$ `SIMPLIFIED` $\rightarrow$ `RED FLAG`.
-- Click **"Replay Audio"** to let the evaluator hear Dhavni's calming Indic reassurance:  
-  *"घबराइए मत, मैं सुन रही हूँ। आराम से बताइए।"* (or Telugu *"తొందర లేదు, నేను వింటున్నాను"*).
-- Point to the two large, high-contrast touch buttons: **हाँ (Yes)** and **नहीं (No)**.
-- Point to the Red Flag banner: **"Priority escalated to URGENT. Alerting human clinician."**
+- Switch to **Live Mic** mode (labeled *"Simulated Breathlessness"*).
+- Point to the 2-second ambient noise calibration banner (*-48 dB noise floor*).
+- Speak with deliberate breath pauses.
+- Show the **Dialogue State Stepper** advance: `LISTENING` $\rightarrow$ `EFFORT RISING` $\rightarrow$ `SIMPLIFIED`.
+- Click **"Replay Audio"** to hear Dhavni speak:  
+  *"घबराइए मत, मैं सुन रही हूँ। आराम से बताइए।"*  
+  *(English Subtitle: "Don't worry, I am listening. Take your time.")*
+- Toggle language to **తెలుగు (Telugu)** to show the instant language shift:  
+  *"తొందర లేదు, నేను వింటున్నాను. నిదానంగా చెప్పండి."*
+- Highlight the **Haan / Nahi (Yes / No)** large touch buttons.
 
 **Spoken Voiceover (Presenter):**
-> *"Dhavni does not just listen; it actively adapts its dialogue strategy. When our acoustic engine detects that pause-to-speech ratio exceeds 45%, Dhavni proactively reassures the patient in colloquial Hindi or Telugu:*  
+> *"In live mic mode, Dhavni first calibrates a 2-second ambient noise floor to reject ward ceiling fan hum.*  
+>  
+> *When our acoustic telemetry detects pause ratio exceeding 45%, Dhavni doesn’t rush the patient. It speaks calming reassurance in colloquial Hindi or Telugu:*  
 > *'Ghabraiye mat, main sun rahi hoon. Aaram se bataiye.'*  
 >  
-> *It automatically collapses complex open-ended questions into single-clause binary inquiries with massive touch targets for breathless fingers.*  
->  
-> *Crucially, our deterministic, zero-hallucination safety engine instantly flags red-flag symptoms like 'seene mein dard' or 'oopiri aadatledu', immediately escalating priority to URGENT without relying on unpredictable generative models."*
+> *It instantly collapses complex open-ended questions into single-clause binary questions with large touch targets for breathless hands."*
 
 ---
 
-### Scene 4: Objective SOAP Intake Card & Interoperability (2:05 – 2:40) [35s]
+### Scene 4: Deterministic Red Flags & Clinician SOAP Card (1:45 – 2:25) [40s]
 **Visual:**
-- Scroll to the **Clinician Intake Note (SOAP Card)**.
-- Highlight **S (Subjective):** Patient words with English translation.
-- Highlight **O (Objective):** Acoustic speech measurements (Speaking rate $1.2\text{ wps}$, Pause ratio $48\%$, Effort Index $72/100$, Cough bursts).
-- Highlight the medical disclaimer: *"Supportive speech trends only; Dhavni never diagnoses."*
-- Click **"Download JSON"** and quickly show the FHIR `ClinicalImpression` JSON.
-- Click **"Read Back to Patient"** and show the patient correction workflow.
+- Highlight red-flag symptom match: *"seene mein dard"* (chest pain).
+- Show the red banner: **"Priority escalated to URGENT. Alerting human clinician."**
+- Scroll to the **Clinician Intake Note (SOAP Card)**:
+  - **S (Subjective):** Regional patient transcript + English translation.
+  - **O (Objective):** Supportive speech trends against patient baseline (Speaking rate $1.2\text{ wps}$, Pause ratio $48\%$, Effort Index $72/100$, 2 cough bursts).
+  - Prominent disclaimer: *"Supportive speech trends only; Dhavni never diagnoses."*
+- Click **"Download JSON"** (FHIR-aligned `ClinicalImpression`).
+- Click **"Read Back to Patient"** and show the patient voice-correction workflow: *"That's wrong"*.
 
 **Spoken Voiceover (Presenter):**
-> *"For the overworked OPD doctor and community ASHA worker, Dhavni generates a structured clinical SOAP note.*  
+> *"For safety, Dhavni never uses generative LLMs for medical triage. Deterministic keyword matching scans for acute red flags like 'seene mein dard' or 'oopiri aadatledu', immediately escalating priority to URGENT.*  
 >  
-> *The Subjective section preserves the patient's exact regional words alongside an English translation. The Objective section supplies non-invasive acoustic telemetry—quantifying speaking rate collapse and breath-group duration—while clearly disclaiming that no medical diagnosis is made.*  
+> *For the OPD physician and community ASHA worker, Dhavni compiles a structured SOAP note. The subjective words are preserved in their native dialect with an English translation, accompanied by non-diagnostic vocal trend telemetry.*  
 >  
-> *With one tap, the note exports into standard HL7 FHIR format, ready to plug into Ayushman Bharat Digital Mission (ABDM) electronic health records, while a patient readback verification ensures full consent."*
+> *With one tap, the note exports in standard FHIR-aligned JSON for Ayushman Bharat integration, while a patient readback verification ensures full informed consent."*
 
 ---
 
-### Scene 5: Zero-Key Resilience & Sarvam AI Integration (2:40 – 3:00) [20s]
+### Scene 5: Honest Limits, Zero-Key Docker & Closing (2:25 – 2:50) [25s]
 **Visual:**
-- Switch to terminal or point to the header badge:
-  `🎙️ Voice: Sarvam AI (Bulbul)` or `🔊 Voice: Browser (Zero-Key)`.
-- Show `docker-compose.yml` or the passing test suite (`12 tests passed`).
+- Switch briefly to terminal: run `python3 -m unittest app/test_dhavni.py` showing **12 tests passing in 0.02s**.
+- Show the header badge: `Voice: Browser (Zero-Key)` and `Voice: Sarvam AI (Bulbul)`.
+- Show the closing screen.
 
 **Spoken Voiceover (Presenter):**
-> *"Dhavni is engineered for real-world resilience. Evaluators can clone the repository and run `docker compose up` with **zero secret keys**—all algorithms and DSP run 100% locally in-browser.*  
+> *"An honest limit: in heavy 85 dB ward noise, acoustic pause tracking degrades, which is why our 2-second calibration and patient/ASHA role separation are essential.*  
 >  
-> *In production, setting `SARVAM_API_KEY` unlocks Sarvam AI's Saaras Indic ASR and Bulbul expressive neural voice.*  
+> *Evaluators can clone our repo and run `docker compose up` with **zero secret keys**—all DSP and 12 unit tests execute 100% locally. In production, setting `SARVAM_API_KEY` activates Sarvam AI's Saaras STT and Bulbul expressive neural voice.*  
 >  
-> *Dhavni: because in healthcare, the most empathetic thing an AI can do is simply wait. Thank you."*
+> *When Kamla Devi paused at the hospital, she wasn't quiet because nothing was wrong. She was quiet because the machine wouldn't wait.*  
+>  
+> *Thank you from Team Dhvani."*
 
 ---
 
-## Tips for High Hackathon Score
-- Keep energy confident, compassionate, and clear.
-- Do not let the video exceed 3:00 (target 2:45–2:55).
-- Mention **Team Dhvani** and **India Runs on Voice (Scaler × Wispr Flow)**.
-- Upload to YouTube as **Unlisted** or **Public**, titled:  
-  `Dhavni — The Voice Agent That Waits for You | India Runs on Voice Hackathon Demo`
+## 🏆 Checklist for Submitting
+1. Upload video to YouTube as **Unlisted** (or Public).
+2. Title: `Dhavni — The Voice Agent That Waits for You | Scaler × Wispr Flow Hackathon`
+3. Ensure duration is strictly under 3:00 (target: 2:45–2:50).
+4. Verify link plays cleanly in an incognito/logged-out window.
