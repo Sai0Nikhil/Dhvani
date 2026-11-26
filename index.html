@@ -78,6 +78,12 @@
         <button onclick="resetBaseline()" class="touch-target px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 transition" title="Clear learned pause baseline between judges">
           Reset Baseline
         </button>
+
+        <!-- Voice Engine Badge (Sarvam AI / Zero-Key Browser) -->
+        <div id="voice-engine-badge" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-teal-50 text-teal-800 border border-teal-200 flex items-center gap-1.5 shadow-xs cursor-default" title="Sarvam AI Cloud Voice (when SARVAM_API_KEY is present) or Local Zero-Key Browser Voice">
+          <span class="w-2 h-2 rounded-full bg-teal-500" id="voice-engine-dot"></span>
+          <span id="voice-engine-label">Voice: Browser (Zero-Key)</span>
+        </div>
       </div>
     </div>
   </header>
@@ -377,7 +383,12 @@
         <!-- Reassurance & Question Box -->
         <div class="p-3 bg-teal-50/60 rounded-xl border border-teal-200 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Agent Spoken Reassurance:</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Agent Spoken Reassurance:</span>
+              <span id="agent-voice-tag" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-900 border border-teal-200">
+                🔊 Local Speech
+              </span>
+            </div>
             <button onclick="speakCurrentAgentLine()" class="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
               Replay Audio
@@ -753,16 +764,84 @@
       speakCurrentAgentLine();
     }
 
-    // --- Text-to-Speech (Agent Voice with muting during playback) ---
-    function speakCurrentAgentLine() {
+    // --- Text-to-Speech Engine (Sarvam AI Bulbul with Zero-Key Browser Fallback) ---
+    let currentAgentAudio = null;
+    let sarvamVoiceAvailable = false;
+
+    async function initSarvamVoiceEngine() {
+      try {
+        const resp = await fetch('/api/sarvam/status');
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data.configured) {
+            sarvamVoiceAvailable = true;
+            const dot = document.getElementById('voice-engine-dot');
+            const label = document.getElementById('voice-engine-label');
+            const tag = document.getElementById('agent-voice-tag');
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+            if (label) label.innerText = 'Voice: Sarvam AI (Bulbul)';
+            if (tag) {
+              tag.innerText = '🎙️ Sarvam Bulbul TTS';
+              tag.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300';
+            }
+          }
+        }
+      } catch (e) {
+        // Standalone browser mode or offline
+      }
+    }
+
+    async function playAgentSpeech(text, langCode) {
+      // Stop ongoing audio
+      if (currentAgentAudio) {
+        currentAgentAudio.pause();
+        currentAgentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      // Try Sarvam AI TTS if configured
+      if (sarvamVoiceAvailable) {
+        try {
+          const resp = await fetch('/api/sarvam/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: text,
+              language: langCode,
+              speaker: (langCode.startsWith('te')) ? 'meera' : 'meera'
+            })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data.success && data.audio_base64) {
+              currentAgentAudio = new Audio("data:audio/wav;base64," + data.audio_base64);
+              currentAgentAudio.play().catch(e => fallbackBrowserSpeech(text, langCode));
+              return;
+            }
+          }
+        } catch (err) {
+          // Fall back gracefully
+        }
+      }
+
+      fallbackBrowserSpeech(text, langCode);
+    }
+
+    function fallbackBrowserSpeech(text, langCode) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-
-      const text = document.getElementById('agent-spoken-text').innerText + " " + document.getElementById('agent-question-text').innerText;
       const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = (currentLanguage === 'te') ? 'te-IN' : (currentLanguage === 'hi' ? 'hi-IN' : 'en-IN');
+      utt.lang = langCode;
       utt.rate = 0.9; // Slower, calm, reassuring cadence
       window.speechSynthesis.speak(utt);
+    }
+
+    function speakCurrentAgentLine() {
+      const text = document.getElementById('agent-spoken-text').innerText + " " + document.getElementById('agent-question-text').innerText;
+      const langCode = (currentLanguage === 'te') ? 'te-IN' : (currentLanguage === 'hi' ? 'hi-IN' : 'en-IN');
+      playAgentSpeech(text, langCode);
     }
 
     // --- Language & Mode Controls ---
@@ -918,12 +997,7 @@ P: Clinician to complete ECG and triage.`;
         ? "మీరు చెప్పిన సమాచారం: మూడు రోజుల నుంచి ఛాతీ నొప్పి మరియు ఆయాసం. ఇది సరైనదేనా?"
         : "आपकी जानकारी: तीन दिन से सीने में दर्द और चलने पर साँस फूलना। क्या यह सही है?";
       
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
-        utt.lang = (currentLanguage === 'te') ? 'te-IN' : 'hi-IN';
-        window.speechSynthesis.speak(utt);
-      }
+      playAgentSpeech(text, (currentLanguage === 'te') ? 'te-IN' : 'hi-IN');
     }
 
     function patientCorrectionConfirm() {
@@ -941,6 +1015,11 @@ P: Clinician to complete ECG and triage.`;
     function recordBinaryAnswer(ans) {
       alert(`Recorded answer: ${ans.toUpperCase()}. State machine advancing.`);
     }
+
+    // Initialize voice status check on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initSarvamVoiceEngine();
+    });
   </script>
 </body>
 </html>

@@ -4,8 +4,20 @@
 
 [![Docker Compose](https://img.shields.io/badge/docker--compose-passing-teal.svg)](#quickstart-docker)
 [![Zero Keys Required](https://img.shields.io/badge/API_Keys-Zero_Required-green.svg)](#zero-keys-guarantee)
-[![Tests Passing](https://img.shields.io/badge/tests-11%2F11%20passing-brightgreen.svg)](#testing)
+[![Tests Passing](https://img.shields.io/badge/tests-12%2F12%20passing-brightgreen.svg)](#testing--verification)
+[![Pitch Deck PDF](https://img.shields.io/badge/Pitch_Deck-PDF_Ready_(611KB)-blue.svg)](#-round-2-submission-deliverables)
 [![Track](https://img.shields.io/badge/Track-Healthcare%20Access-blue.svg)](#)
+
+---
+
+## 🏆 Round 2 Submission Deliverables
+
+| Deliverable | Status / Resource Link | Description |
+| :--- | :--- | :--- |
+| **1. Public GitHub Repo** | [GitHub Repository](https://github.com/vukkasainikhil/dhavni) | Full production-ready source code, unit tests, Dockerfile, and docs. |
+| **2. YouTube Demo Video ($\le$ 3 min)** | [Video Script & Cues](./docs/DEMO_VIDEO_SCRIPT.md) | Structured 2m 50s walkthrough of the 3-lane benchmark, reassurance audio, and SOAP card. |
+| **3. Pitch Deck PDF ($\le$ 10 MB)** | [**Download Dhavni Pitch Deck (PDF)**](./Dhavni_Pitch_Deck.pdf) | 4-slide executive presentation covering Problem/Solution, Users, Safety, and Launch. (611 KB) |
+| **4. Live Interactive Link** | Vercel Deployment Ready (`vercel.json`, `api/index.py`) | Production web app with optional Sarvam AI Indic Voice integration. |
 
 ---
 
@@ -84,6 +96,17 @@ pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 Open **[http://localhost:8000](http://localhost:8000)** or directly open `index.html` in any modern web browser.
+
+### Deploy to Vercel (With Optional Sarvam AI Key):
+Dhavni is configured for instant one-click deployment on Vercel:
+1. Import this repository in [Vercel](https://vercel.com).
+2. (Optional) In **Project Settings $\rightarrow$ Environment Variables**, add:
+   ```env
+   SARVAM_API_KEY=your_sarvam_api_key_here
+   ```
+3. Deploy!
+   - When `SARVAM_API_KEY` is present, Dhavni automatically activates **Sarvam Bulbul** for authentic Indic voice synthesis and **Sarvam Saaras** for ASR.
+   - If omitted (e.g. for evaluators running offline), Dhavni seamlessly operates in **Zero-Key Mode** using client-side Web Audio DSP and browser speech synthesis.
 
 ---
 

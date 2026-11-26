@@ -5,8 +5,9 @@ services:
       dockerfile: Dockerfile
     container_name: dhavni-app
     ports:
-      - "8000:8000"
+      - "${PORT:-8000}:8000"
     environment:
       - ENVIRONMENT=production
       - ZERO_KEYS_MODE=true
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
     restart: unless-stopped
