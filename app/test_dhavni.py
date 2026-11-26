@@ -140,5 +140,16 @@ class TestHackathonAcceptanceCriteria(unittest.TestCase):
         self.assertEqual(lane_c_cutoffs, 0, "Lane C (Dhavni) must produce ZERO cutoffs on Kamla Devi preset")
 
 
+class TestSarvamIntegration(unittest.TestCase):
+    def test_unconfigured_zero_key_fallback(self):
+        """When no key is configured, client must gracefully fall back without throwing."""
+        from app.sarvam_client import SarvamVoiceClient
+        client = SarvamVoiceClient(api_key="")
+        self.assertFalse(client.is_configured())
+        tts_res = client.text_to_speech("Ghabraiye mat", "hi-IN")
+        self.assertFalse(tts_res["success"])
+        self.assertEqual(tts_res["mode"], "fallback_browser_speech")
+
+
 if __name__ == "__main__":
     unittest.main()

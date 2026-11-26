@@ -20,6 +20,7 @@ import pathlib
 from app.endpointing import DhavniEndpointingEngine
 from app.telemetry import SpeechEffortAnalyzer
 from app.triage import ClinicalTriageEngine
+from app.sarvam_client import SarvamVoiceClient
 
 # Application definition
 app = FastAPI(
@@ -32,6 +33,7 @@ app = FastAPI(
 endpointing_engine = DhavniEndpointingEngine()
 telemetry_analyzer = SpeechEffortAnalyzer()
 triage_engine = ClinicalTriageEngine()
+sarvam_client = SarvamVoiceClient()
 
 # Paths
 BASE_DIR = pathlib.Path(__file__).parent.parent.resolve()
@@ -156,6 +158,40 @@ def get_presets() -> Dict[str, Any]:
             ]
         }
     }
+
+
+# ==================== SARVAM AI INDIC VOICE APIS ====================
+
+class SarvamTtsRequest(BaseModel):
+    text: str
+    language: str = Field(default="hi-IN", description="Language code e.g. hi-IN, te-IN, en-IN")
+    speaker: str = Field(default="meera")
+    api_key: Optional[str] = Field(default=None, description="Optional override API key")
+
+
+@app.get("/api/sarvam/status")
+def sarvam_status() -> Dict[str, Any]:
+    """Returns Sarvam AI configuration status and available Indic voice models."""
+    return {
+        "configured": sarvam_client.is_configured(),
+        "models": {
+            "stt": "saaras:v2",
+            "tts": "bulbul:v1"
+        },
+        "supported_languages": ["hi-IN", "te-IN", "ta-IN", "kn-IN", "en-IN"],
+        "notice": "Zero-key resilience: Defaults to native browser SpeechSynthesis if unconfigured."
+    }
+
+
+@app.post("/api/sarvam/tts")
+def sarvam_tts(req: SarvamTtsRequest) -> Dict[str, Any]:
+    """Generates authentic regional Indian speech via Sarvam Bulbul or gracefully falls back."""
+    client = SarvamVoiceClient(api_key=req.api_key) if req.api_key else sarvam_client
+    return client.text_to_speech(
+        text=req.text,
+        target_language_code=req.language,
+        speaker=req.speaker
+    )
 
 
 # ==================== STATIC FRONTEND SERVING ====================
