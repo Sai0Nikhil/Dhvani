@@ -14,7 +14,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -22,20 +21,18 @@
             mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           },
           colors: {
-            dhavni: {
-              teal: '#2EE6C5',
-              darkteal: '#0E8F82',
-              bg0: '#070B10',
-              bg1: '#0C121A',
-              bg2: '#121A25',
-              bg3: '#182232',
-              line: 'rgba(255, 255, 255, 0.08)',
-              linestrong: 'rgba(255, 255, 255, 0.16)',
-              cut: '#FF4D5E',
-              warn: '#F5B544',
-              ok: '#2EE6C5',
-              urgent: '#FF6B6B'
-            }
+            cream: '#FFF6EC',
+            peach: '#FFE0C8',
+            skin: '#F2C6A0',
+            sand: '#E8B48A',
+            terra: '#D9774B',
+            ink: '#3A2418',
+            indigo: '#35307A',
+            turmeric: '#F4A62A',
+            rani: '#E2457B',
+            peacock: '#0E8E8E',
+            marigold: '#FFC857',
+            urgent: '#FF7A33'
           }
         }
       }
@@ -43,52 +40,63 @@
   </script>
 
   <style>
-    /* Tabular numeric rendering to prevent number layout jitter */
+    :root {
+      --cream: #FFF6EC;
+      --peach: #FFE0C8;
+      --skin: #F2C6A0;
+      --sand: #E8B48A;
+      --terra: #D9774B;
+      --ink: #3A2418;
+      --indigo: #35307A;
+      --turmeric: #F4A62A;
+      --rani: #E2457B;
+      --peacock: #0E8E8E;
+      --marigold: #FFC857;
+      --urgent: #FF7A33;
+    }
+
+    body {
+      background-color: var(--cream);
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(226, 69, 123, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(14, 142, 142, 0.11) 0%, transparent 50%),
+        radial-gradient(circle at 50% 40%, rgba(244, 166, 42, 0.08) 0%, transparent 60%);
+      background-attachment: fixed;
+      color: var(--ink);
+    }
+
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    
-    /* Touch target ergonomics */
-    .touch-target { min-height: 48px; min-width: 48px; }
+    .touch-target { min-height: 52px; min-width: 52px; }
     .touch-target-lg { min-height: 72px; }
 
-    /* Custom scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070B10; }
-    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #374151; }
-
-    /* Ambient Spotlight & Glass */
-    .ambient-spotlight {
-      background: radial-gradient(900px 500px at 15% -10%, rgba(46, 230, 197, 0.14), transparent 60%),
-                  radial-gradient(800px 400px at 85% 110%, rgba(245, 181, 68, 0.07), transparent 60%);
+    /* Warm Layered Surfaces */
+    .card-warm {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 180, 138, 0.45);
+      border-radius: 28px;
+      box-shadow: 0 14px 38px rgba(58, 36, 24, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    .glass-panel {
-      background: rgba(12, 18, 26, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    .card-warm-subtle {
+      background: rgba(255, 246, 236, 0.65);
+      border: 1px solid rgba(232, 180, 138, 0.35);
+      border-radius: 20px;
     }
 
-    .glass-panel-light {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    /* Concentric Breathing & Speaking Rings */
+    @keyframes breathe-orb {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 142, 142, 0.3), 0 0 0 14px rgba(255, 200, 87, 0.15); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(14, 142, 142, 0.25), 0 0 0 32px rgba(255, 200, 87, 0.1); }
     }
 
-    /* Keyframe Animations */
-    @keyframes breathe {
-      0%, 100% { transform: scale(1); opacity: 0.65; filter: drop-shadow(0 0 12px rgba(46, 230, 197, 0.3)); }
-      50% { transform: scale(1.14); opacity: 1; filter: drop-shadow(0 0 28px rgba(46, 230, 197, 0.7)); }
+    @keyframes ripple-ring {
+      0% { transform: scale(0.92); opacity: 0.8; }
+      100% { transform: scale(1.75); opacity: 0; }
     }
 
-    @keyframes pulse-ring {
-      0% { transform: scale(0.9); opacity: 0.8; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
-
-    @keyframes cut-shake {
+    @keyframes shake-gentle {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-4px); }
       40% { transform: translateX(4px); }
@@ -96,318 +104,291 @@
       80% { transform: translateX(3px); }
     }
 
-    @keyframes threshold-glow {
-      0% { box-shadow: 0 0 0 0 rgba(46, 230, 197, 0.7); }
-      100% { box-shadow: 0 0 0 18px rgba(46, 230, 197, 0); }
+    @keyframes expand-glow {
+      0% { box-shadow: 0 0 0 0 rgba(14, 142, 142, 0.5); }
+      100% { box-shadow: 0 0 0 18px rgba(14, 142, 142, 0); }
     }
 
-    .orb-idle {
-      animation: breathe 4s ease-in-out infinite;
+    .orb-breathing {
+      animation: breathe-orb 3.5s ease-in-out infinite;
     }
 
-    .orb-listening {
-      animation: breathe 2.4s ease-in-out infinite;
-    }
-
-    .orb-speaking {
+    .orb-ripple {
       position: relative;
     }
-    .orb-speaking::before, .orb-speaking::after {
+    .orb-ripple::before, .orb-ripple::after {
       content: "";
       position: absolute;
       inset: -12px;
       border-radius: 9999px;
-      border: 2px solid #2EE6C5;
-      animation: pulse-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      border: 2px solid var(--peacock);
+      animation: ripple-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
-    .orb-speaking::after {
+    .orb-ripple::after {
       animation-delay: 0.9s;
     }
 
-    .cut-shake-anim {
-      animation: cut-shake 0.35s ease-in-out;
+    .cut-shake {
+      animation: shake-gentle 0.35s ease-in-out;
     }
 
-    .threshold-bump {
-      animation: threshold-glow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Staggered entrance for hero elements */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes reveal-up {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, ::before, ::after {
-        animation-delay: -1ms !important;
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0s !important;
-      }
+    .threshold-pulse {
+      animation: expand-glow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
-<body class="bg-[#070B10] text-[#E8EEF5] font-sans antialiased selection:bg-[#2EE6C5]/30 selection:text-white min-h-screen flex flex-col overflow-x-hidden ambient-spotlight">
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-[#FFE0C8] selection:text-[#3A2418]">
 
-  <!-- ==================== CINEMATIC 12-SECOND INTRO OVERLAY (SKIPPABLE) ==================== -->
-  <div id="intro-overlay" class="fixed inset-0 z-50 bg-[#05080D]/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700 select-none">
-    <div class="max-w-2xl mx-auto space-y-8">
+  <!-- ==================== CINEMATIC ENTRANCE OVERLAY (WARM & HUMAN) ==================== -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 bg-[#FFF6EC]/97 backdrop-blur-2xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700 select-none">
+    <div class="max-w-xl mx-auto space-y-8">
       
-      <!-- Stepped Narrative Stage -->
-      <div id="intro-stage" class="min-h-[160px] flex flex-col items-center justify-center space-y-4">
+      <!-- Stepped Narrative -->
+      <div id="intro-stage" class="min-h-[180px] flex flex-col items-center justify-center space-y-5">
         
         <!-- Act 1: The Cutoff (0s-4s) -->
         <div id="intro-act-1" class="space-y-3 transition-all duration-500">
-          <span class="text-xs font-mono uppercase tracking-widest text-red-400 font-bold bg-red-950/50 px-3 py-1 rounded-full border border-red-800/60">
-            Standard Voice Agent (Fixed 700ms Timer)
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#E2457B] bg-[#E2457B]/10 px-4 py-1.5 rounded-full border border-[#E2457B]/25">
+            ■ Fixed 700ms Silence Timer (Standard Agent)
           </span>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white">
-            "Teen din se... <span class="text-red-400 inline-block cut-shake-anim">[1.1s Breath]</span>"
+          <p class="text-2xl sm:text-3xl font-black text-[#3A2418]">
+            "Teen din se... <span class="text-[#E2457B] inline-block cut-shake">[1.1s Breath]</span>"
           </p>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-red-900/60 border border-red-500/50 text-red-200 text-xs font-bold animate-pulse">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E2457B]/15 text-[#E2457B] text-xs font-bold border border-[#E2457B]/30 animate-pulse">
             <span>⚠️ CUT OFF SPEAKER</span>
-            <span class="text-red-300 font-normal">• 68-year-old patient abandoned mid-sentence</span>
+            <span class="text-[#3A2418]/70 font-normal">• Patient abandoned mid-breath</span>
           </div>
         </div>
 
         <!-- Act 2: Dhavni Waits (4s-9s) -->
         <div id="intro-act-2" class="hidden space-y-3 transition-all duration-500">
-          <span class="text-xs font-mono uppercase tracking-widest text-[#2EE6C5] font-bold bg-[#2EE6C5]/10 px-3 py-1 rounded-full border border-[#2EE6C5]/30">
-            Dhavni Adaptive Engine (Learns P90 Cadence)
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#0E8E8E] bg-[#0E8E8E]/10 px-4 py-1.5 rounded-full border border-[#0E8E8E]/25">
+            ● Dhavni Adaptive Turn-Taking
           </span>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white">
-            "Teen din se... <span class="text-[#2EE6C5] font-mono">[2.5s Heavy Breath]</span> ...seene mein dard."
+          <p class="text-2xl sm:text-3xl font-black text-[#3A2418]">
+            "Teen din se... <span class="text-[#0E8E8E] font-mono">[2.5s Heavy Breath]</span> ...seene mein dard."
           </p>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#2EE6C5]/20 border border-[#2EE6C5]/50 text-[#2EE6C5] text-xs font-bold">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E8E8E]/15 text-[#0E8E8E] text-xs font-bold border border-[#0E8E8E]/30">
             <span>✓ HELD TURN OPEN (0 CUTOFFS)</span>
-            <span class="text-white font-normal">• Dhavni waited until true end of turn</span>
+            <span class="text-[#3A2418]/70 font-normal">• Dhavni waited until true end of turn</span>
           </div>
         </div>
 
-        <!-- Act 3: Wordmark (9s-12s) -->
+        <!-- Act 3: Brand Reveal (9s-12s) -->
         <div id="intro-act-3" class="hidden space-y-4 transition-all duration-500">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#2EE6C5] to-[#0E8F82] text-[#070B10] flex items-center justify-center font-black text-3xl mx-auto shadow-2xl shadow-[#2EE6C5]/30">
+          <div class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-[#0E8E8E] to-[#FFC857] text-white flex items-center justify-center font-black text-3xl mx-auto shadow-xl shadow-[#0E8E8E]/20">
             ध्व
           </div>
-          <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-white">
-            Dhavni <span class="text-[#2EE6C5]">(ध्वनि / ధ్వని)</span>
+          <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-[#35307A]">
+            Dhavni <span class="text-[#0E8E8E]">(ध्वनि / ధ్వని)</span>
           </h1>
-          <p class="text-base text-slate-300 font-medium max-w-lg mx-auto">
-            The voice agent that waits for you. Engineered for breathless elderly patients in Indian healthcare.
+          <p class="text-base text-[#3A2418]/80 font-medium max-w-md mx-auto">
+            The voice agent that waits for you. Designed for breathless elderly patients in Indian healthcare.
           </p>
         </div>
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
-        <button onclick="skipIntro('lab')" class="touch-target px-6 py-3 rounded-xl bg-[#2EE6C5] hover:bg-[#2EE6C5]/90 text-[#070B10] font-black text-sm shadow-xl shadow-[#2EE6C5]/25 flex items-center gap-2 active:scale-95 transition">
-          <span>🧪 Open Lab & Three-Lane HUD</span>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button onclick="skipIntro('lab')" class="touch-target px-7 py-3.5 rounded-full bg-[#35307A] hover:bg-[#35307A]/90 text-white font-bold text-sm shadow-xl shadow-[#35307A]/25 flex items-center gap-2 active:scale-95 transition">
+          <span>🧪 Open 3-Lane Comparison Studio</span>
           <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
         </button>
-        <button onclick="skipIntro('patient')" class="touch-target px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 flex items-center gap-2 active:scale-95 transition">
+        <button onclick="skipIntro('patient')" class="touch-target px-6 py-3.5 rounded-full bg-white hover:bg-[#FFE0C8]/60 text-[#35307A] font-bold text-sm border border-[#E8B48A] shadow-md flex items-center gap-2 active:scale-95 transition">
           <span>🧓 Try Patient Experience</span>
         </button>
-        <button onclick="skipIntro()" class="text-xs text-slate-400 hover:text-white px-3 py-2 font-mono underline underline-offset-4 transition">
+        <button onclick="skipIntro()" class="text-xs text-[#3A2418]/60 hover:text-[#3A2418] px-3 py-2 font-mono underline underline-offset-4 transition">
           Skip Intro (Esc)
         </button>
       </div>
 
-      <!-- Progress bar for intro -->
-      <div class="w-48 h-1 bg-slate-800 rounded-full mx-auto overflow-hidden">
-        <div id="intro-progress-bar" class="h-full bg-[#2EE6C5] w-0 transition-all duration-300"></div>
+      <!-- Progress bar -->
+      <div class="w-48 h-1 bg-[#E8B48A]/30 rounded-full mx-auto overflow-hidden">
+        <div id="intro-progress-bar" class="h-full bg-[#0E8E8E] w-0 transition-all duration-300"></div>
       </div>
     </div>
   </div>
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-[#070B10]/80 backdrop-blur-xl border-b border-white/[0.07] px-4 sm:px-6 py-3">
+  <header class="sticky top-0 z-40 bg-[#FFF6EC]/90 backdrop-blur-xl border-b border-[#E8B48A]/40 px-4 sm:px-6 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       
       <!-- Brand & Tagline -->
       <div class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2EE6C5] to-[#0E8F82] text-[#070B10] flex items-center justify-center font-black text-lg shadow-md shadow-[#2EE6C5]/20">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#0E8E8E] to-[#FFC857] text-white flex items-center justify-center font-black text-xl shadow-md shadow-[#0E8E8E]/20">
           ध्व
         </div>
         <div>
           <div class="flex items-center space-x-2">
-            <h1 class="text-lg font-black tracking-tight text-white">Dhavni</h1>
-            <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-md bg-[#2EE6C5]/10 text-[#2EE6C5] border border-[#2EE6C5]/30">
+            <h1 class="text-xl font-black tracking-tight text-[#35307A]">Dhavni</h1>
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase rounded-full bg-[#0E8E8E]/10 text-[#0E8E8E] border border-[#0E8E8E]/30">
               Prototype
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 font-medium">The voice agent that waits for you</p>
+          <p class="text-xs text-[#3A2418]/70 font-medium">The voice agent that waits for you</p>
         </div>
       </div>
 
-      <!-- View Switcher (Lab vs Patient Mode) -->
-      <div class="inline-flex rounded-xl p-1 bg-slate-900 border border-white/[0.1] text-xs font-semibold shadow-inner">
-        <button id="view-lab-btn" onclick="switchViewMode('lab')" class="px-3.5 py-1.5 rounded-lg bg-[#2EE6C5] text-[#070B10] font-black shadow-md transition flex items-center gap-1.5">
-          <span>🧪 Lab View</span>
-          <span class="text-[10px] opacity-75 font-mono">(3-Lane HUD)</span>
+      <!-- Dual Experience Toggle (Lab vs Patient View) -->
+      <div class="inline-flex rounded-full p-1 bg-white border border-[#E8B48A]/60 shadow-sm text-xs font-semibold">
+        <button id="view-lab-btn" onclick="switchViewMode('lab')" class="px-4 py-1.5 rounded-full bg-[#35307A] text-white font-bold shadow-md transition flex items-center gap-1.5">
+          <span>🧪 3-Lane Studio</span>
         </button>
-        <button id="view-patient-btn" onclick="switchViewMode('patient')" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-1.5">
-          <span>🧓 Patient View</span>
-          <span class="text-[10px] opacity-75 font-mono">(Kamla Devi)</span>
+        <button id="view-patient-btn" onclick="switchViewMode('patient')" class="px-4 py-1.5 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition flex items-center gap-1.5">
+          <span>🧓 Patient Interface</span>
         </button>
       </div>
 
       <!-- Global Controls Rail -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         
-        <!-- Language Selector -->
-        <div class="inline-flex rounded-lg border border-white/[0.1] p-0.5 bg-slate-900/80 text-xs font-medium" role="group">
-          <button id="lang-hi" class="px-2.5 py-1 rounded-md bg-white/[0.12] text-white font-bold transition" onclick="setLanguage('hi')">हिन्दी</button>
-          <button id="lang-te" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition" onclick="setLanguage('te')">తెలుగు</button>
-          <button id="lang-en" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition" onclick="setLanguage('en')">EN</button>
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-full border border-[#E8B48A]/50 p-0.5 bg-white shadow-xs text-xs font-medium">
+          <button id="lang-hi" class="px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition" onclick="setLanguage('hi')">हिन्दी</button>
+          <button id="lang-te" class="px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition" onclick="setLanguage('te')">తెలుగు</button>
+          <button id="lang-en" class="px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition" onclick="setLanguage('en')">EN</button>
         </div>
 
         <!-- Speaker Role Toggle (Patient vs ASHA) -->
-        <button id="speaker-toggle" onclick="toggleSpeaker()" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-white/[0.1] bg-slate-900/80 text-slate-300 hover:text-white flex items-center gap-1.5 transition" title="Isolate ASHA worker fluent speech from patient baseline">
-          <span id="speaker-dot" class="w-2 h-2 rounded-full bg-[#2EE6C5]"></span>
-          <span id="speaker-label" class="font-mono text-[11px]">Patient</span>
+        <button id="speaker-toggle" onclick="toggleSpeaker()" class="px-3 py-1 text-xs font-medium rounded-full border border-[#E8B48A]/50 bg-white text-[#3A2418] hover:bg-[#FFE0C8]/40 shadow-xs flex items-center gap-1.5 transition" title="Isolate ASHA worker fluent speech from patient baseline">
+          <span id="speaker-dot" class="w-2 h-2 rounded-full bg-[#0E8E8E]"></span>
+          <span id="speaker-label" class="font-mono text-[11px] font-bold">Patient</span>
         </button>
 
         <!-- Simulated / Live Mic Switch -->
-        <div class="inline-flex rounded-lg border border-white/[0.1] p-0.5 bg-slate-900/80 text-xs font-medium">
-          <button id="mode-sim" class="px-2.5 py-1 rounded-md bg-white/[0.12] text-white font-bold transition" onclick="setMode('sim')">Preset</button>
-          <button id="mode-live" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition flex items-center gap-1" onclick="setMode('live')">
-            <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3z"/></svg>
+        <div class="inline-flex rounded-full border border-[#E8B48A]/50 p-0.5 bg-white shadow-xs text-xs font-medium">
+          <button id="mode-sim" class="px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition" onclick="setMode('sim')">Preset</button>
+          <button id="mode-live" class="px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition flex items-center gap-1" onclick="setMode('live')">
+            <svg class="w-3 h-3 text-[#3A2418]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3z"/></svg>
             <span>Live Mic</span>
           </button>
         </div>
 
         <!-- Reset Baseline Button -->
-        <button onclick="resetBaseline()" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Clear learned pause distribution">
+        <button onclick="resetBaseline()" class="px-3 py-1 text-xs font-bold rounded-full bg-white border border-[#E8B48A]/50 text-[#3A2418] hover:bg-[#FFE0C8]/50 shadow-xs transition" title="Clear learned pause distribution">
           Reset
         </button>
 
-        <!-- Voice Engine Status Badge -->
-        <div id="voice-engine-badge" class="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-lg bg-[#2EE6C5]/10 text-[#2EE6C5] border border-[#2EE6C5]/20 flex items-center gap-1.5 shadow-xs cursor-default">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#2EE6C5]" id="voice-engine-dot"></span>
+        <!-- Voice Engine Badge (Sarvam AI / Zero-Key Browser) -->
+        <div id="voice-engine-badge" class="px-3 py-1 text-[11px] font-mono font-bold rounded-full bg-[#0E8E8E]/10 text-[#0E8E8E] border border-[#0E8E8E]/25 flex items-center gap-1.5 shadow-xs cursor-default">
+          <span class="w-2 h-2 rounded-full bg-[#0E8E8E]" id="voice-engine-dot"></span>
           <span id="voice-engine-label">Voice: Browser (Zero-Key)</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
 
-    <!-- ==================== SECTION 1: LAB COMPARISON VIEW (JUDGES / CLINICIANS) ==================== -->
+    <!-- ==================== VIEW 1: LAB COMPARISON STUDIO (ENGINEERS & JUDGES) ==================== -->
     <div id="lab-view-container" class="space-y-6">
 
-      <!-- HERO PATIENT INTRO CARD -->
-      <section class="glass-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <!-- HERO PATIENT OVERVIEW CARD -->
+      <section class="card-warm p-6 sm:p-7 relative overflow-hidden">
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           
-          <!-- Patient Profile Info -->
           <div class="space-y-2 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-[#2EE6C5]/15 text-[#2EE6C5] border border-[#2EE6C5]/30">
-                Patient Case #4092
+              <span class="px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-[#0E8E8E]/10 text-[#0E8E8E] border border-[#0E8E8E]/30">
+                Patient Intake Case #4092
               </span>
-              <h2 id="hero-name" class="text-xl sm:text-2xl font-black text-white">
-                Kamla Devi, 68 <span class="text-sm font-normal text-slate-400 font-sans">(PHC Rural Follow-up)</span>
+              <h2 id="hero-name" class="text-2xl font-black text-[#35307A]">
+                Kamla Devi, 68 <span class="text-sm font-medium text-[#7A5E50] font-sans">(PHC Rural Follow-up)</span>
               </h2>
             </div>
-            <p id="hero-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Presents with acute exertional chest tightness for three nights. Speaks colloquial Hindi / Telugu with <strong>1.5s–3.5s mid-sentence breath pauses</strong>. Standard agents cut her off repeatedly mid-breath. Dhavni learns her personal cadence live and waits.
+            <p id="hero-desc" class="text-sm text-[#3A2418]/85 leading-relaxed">
+              Presents with severe exertional chest tightness for three nights. Speaks colloquial Hindi / Telugu with <strong>1.5s–3.5s mid-sentence breath pauses</strong>. Standard agents cut her off repeatedly. Dhavni learns her personal cadence live and waits.
             </p>
-            <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400 pt-1">
-              <span>Diagnosis: <strong class="text-slate-200">COPD / Suspected Angina</strong></span>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-[#7A5E50] pt-1">
+              <span>Diagnosis: <strong class="text-[#35307A]">COPD / Suspected Angina</strong></span>
               <span>•</span>
-              <span>Cadence: <strong class="text-[#2EE6C5]">Labored Phonation</strong></span>
+              <span>Phonation: <strong class="text-[#0E8E8E]">Labored Dyspneic Cadence</strong></span>
               <span>•</span>
-              <span>Languages: <strong class="text-slate-200">Hindi • Telugu • Code-mixed</strong></span>
+              <span>Languages: <strong class="text-[#35307A]">Hindi • Telugu • Code-mixed</strong></span>
             </div>
           </div>
 
-          <!-- Preset Controls & 1-Click Launch -->
+          <!-- Controls & 1-Click Launch -->
           <div class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             
-            <!-- Preset Dropdown -->
             <div class="flex flex-col gap-1">
-              <label class="text-[11px] font-mono text-slate-400 font-medium uppercase tracking-wider">Select Preset:</label>
-              <select id="preset-selector" onchange="onPresetChange()" class="bg-[#121A25] border border-white/[0.12] text-white rounded-xl px-3 py-2 text-xs font-medium focus:ring-2 focus:ring-[#2EE6C5] outline-none">
+              <label class="text-[11px] font-mono text-[#7A5E50] font-bold uppercase tracking-wider">Select Preset:</label>
+              <select id="preset-selector" onchange="onPresetChange()" class="bg-white border border-[#E8B48A] text-[#3A2418] rounded-2xl px-4 py-2.5 text-xs font-bold shadow-xs focus:ring-2 focus:ring-[#0E8E8E] outline-none">
                 <option value="kamla">Kamla Devi (Breathless Cardiac Patient)</option>
                 <option value="fluent">Fluent Speaker (&lt;500ms Pauses)</option>
               </select>
             </div>
 
             <!-- Play 15-Second Demo Button -->
-            <button id="play-demo-btn" onclick="startComparisonDemo()" class="touch-target px-6 py-3.5 rounded-xl bg-[#2EE6C5] hover:bg-[#2EE6C5]/90 text-[#070B10] font-black text-sm shadow-xl shadow-[#2EE6C5]/20 flex items-center justify-center gap-2 active:scale-95 transition">
+            <button id="play-demo-btn" onclick="startComparisonDemo()" class="touch-target px-7 py-3.5 rounded-full bg-[#0E8E8E] hover:bg-[#0E8E8E]/90 text-white font-black text-sm shadow-xl shadow-[#0E8E8E]/25 flex items-center justify-center gap-2.5 active:scale-95 transition">
               <svg id="play-icon" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               <span id="play-btn-text">Play 15-Second Demo (1-Click)</span>
             </button>
           </div>
         </div>
 
-        <!-- Live Mic Calibration Banner (Conditional) -->
-        <div id="live-mic-status" class="hidden mt-4 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between text-xs font-mono text-slate-400 gap-2">
+        <!-- Live Mic Calibration Drawer -->
+        <div id="live-mic-status" class="hidden mt-4 pt-4 border-t border-[#E8B48A]/40 flex flex-wrap items-center justify-between text-xs font-mono text-[#7A5E50] gap-2">
           <div class="flex items-center gap-2">
             <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7A33] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF7A33]"></span>
             </span>
-            <span id="live-mic-text" class="text-slate-300">Microphone Active: Speak naturally into mic (First 2s calibrates ambient noise floor)...</span>
+            <span id="live-mic-text" class="text-[#3A2418]">Microphone Active: Speak naturally into mic (First 2s calibrates ambient ward noise floor)...</span>
           </div>
           <div class="flex items-center gap-4">
-            <span>Noise Floor: <strong id="noise-floor-val" class="text-white">-48 dB</strong></span>
-            <span>Live Energy: <strong id="live-energy-val" class="text-[#2EE6C5]">-62 dB</strong></span>
+            <span>Noise Floor: <strong id="noise-floor-val" class="text-[#3A2418]">-48 dB</strong></span>
+            <span>Live Energy: <strong id="live-energy-val" class="text-[#0E8E8E]">-62 dB</strong></span>
           </div>
         </div>
       </section>
 
-      <!-- ==================== THE THREE-LANE COMPARISON HUD (THE CENTERPIECE) ==================== -->
-      <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
+      <!-- ==================== THREE-LANE TURN-TAKING COMPARISON (THE HERO) ==================== -->
+      <section class="card-warm p-6 sm:p-7 space-y-4">
         
-        <!-- HUD Header -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <!-- Header & Speed Controller -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B48A]/40 pb-4">
           <div>
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#2EE6C5] animate-pulse"></span>
-              <h3 class="text-lg font-black text-white tracking-tight">
+              <span class="w-3 h-3 rounded-full bg-[#0E8E8E] animate-pulse"></span>
+              <h3 class="text-xl font-black text-[#35307A] tracking-tight">
                 Three-Lane Turn-Taking Studio Monitor
               </h3>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/[0.08] text-slate-300">
-                Single Input Audio Stream
+              <span class="px-3 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#FFE0C8] text-[#35307A]">
+                Exact Same Audio Stream
               </span>
             </div>
-            <p class="text-xs text-slate-400">
+            <p class="text-xs text-[#7A5E50]">
               Notice how Lane A cuts off mid-breath, Lane B causes dead air, and Lane C (Dhavni) dynamically adapts.
             </p>
           </div>
 
-          <!-- Speed & Progress Controls -->
+          <!-- Speed & Progress -->
           <div class="flex items-center gap-3">
-            <div class="inline-flex rounded-lg border border-white/[0.1] p-0.5 bg-[#070B10] text-[11px] font-mono">
-              <button id="speed-1x" onclick="setDemoSpeed(1.0)" class="px-2 py-1 rounded bg-[#2EE6C5]/20 text-[#2EE6C5] font-bold">1.0x</button>
-              <button id="speed-05x" onclick="setDemoSpeed(0.5)" class="px-2 py-1 rounded text-slate-400 hover:text-white">0.5x Slow-Mo</button>
+            <div class="inline-flex rounded-full border border-[#E8B48A]/50 p-0.5 bg-white text-[11px] font-mono shadow-xs">
+              <button id="speed-1x" onclick="setDemoSpeed(1.0)" class="px-3 py-1 rounded-full bg-[#35307A] text-white font-bold">1.0x</button>
+              <button id="speed-05x" onclick="setDemoSpeed(0.5)" class="px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A]">0.5x Slow-Mo</button>
             </div>
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-slate-300 bg-[#070B10] px-3 py-1.5 rounded-lg border border-white/[0.08]">
-              <span class="text-slate-500">Progress:</span>
-              <span id="timeline-clock" class="text-[#2EE6C5] tabular-nums">0.0s / 12.8s</span>
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#35307A] bg-white px-4 py-1.5 rounded-full border border-[#E8B48A]/50 shadow-xs">
+              <span class="text-[#7A5E50]">Progress:</span>
+              <span id="timeline-clock" class="text-[#0E8E8E] tabular-nums font-black">0.0s / 12.8s</span>
             </div>
           </div>
         </div>
 
-        <!-- Live Subtitle Stream Bar -->
-        <div class="p-3 bg-[#070B10] rounded-xl border border-white/[0.08] flex items-center gap-3">
-          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Incoming Audio:</span>
-          <div id="active-transcript-display" class="font-medium text-slate-200 text-sm flex-1 truncate font-mono">
-            <span class="italic text-slate-500 font-sans">Click "Play 15-Second Demo" to feed breathless speech stream...</span>
+        <!-- Audio Stream Subtitle Capsule -->
+        <div class="p-3.5 bg-white rounded-2xl border border-[#E8B48A]/40 flex items-center gap-3 shadow-xs">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7A5E50]">Incoming Audio:</span>
+          <div id="active-transcript-display" class="font-bold text-[#35307A] text-sm flex-1 truncate font-mono">
+            <span class="italic text-[#7A5E50] font-sans">Click "Play 15-Second Demo" to start synchronous stream...</span>
           </div>
         </div>
 
-        <!-- 60FPS SYNCHRONIZED WAVEFORM CANVAS -->
-        <div class="relative rounded-xl overflow-hidden bg-[#070B10] border border-white/[0.08] p-2">
+        <!-- 60FPS WAVEFORM CANVAS -->
+        <div class="relative rounded-2xl overflow-hidden bg-white border border-[#E8B48A]/40 p-2.5 shadow-inner">
           <canvas id="waveform-canvas" class="w-full h-16 block"></canvas>
-          <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 px-2 pt-1 border-t border-white/[0.04]">
+          <div class="flex items-center justify-between text-[10px] font-mono text-[#7A5E50] px-3 pt-1 border-t border-[#E8B48A]/20">
             <span>0.0s</span>
             <span>2.0s</span>
             <span>4.0s</span>
@@ -418,280 +399,285 @@
           </div>
         </div>
 
-        <!-- LANE A: Standard 700ms Fixed Timer -->
-        <div id="lane-a-card" class="p-4 rounded-xl border border-red-500/30 bg-red-950/20 space-y-2 transition-all">
+        <!-- LANE A: Standard 700ms Fixed Timer (Rani Pink ■) -->
+        <div id="lane-a-card" class="p-4 rounded-2xl border border-[#E2457B]/40 bg-[#E2457B]/[0.06] space-y-2 transition-all">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 text-xs font-mono font-black rounded bg-red-500/20 text-red-400 border border-red-500/30">Lane A</span>
-              <span class="font-bold text-sm text-white">Fixed 700 ms Silence Timer</span>
-              <span class="text-xs text-slate-400">(Standard IVR / Voice Agent Baseline)</span>
+              <span class="w-6 h-6 rounded-md bg-[#E2457B] text-white flex items-center justify-center font-bold text-xs">■</span>
+              <span class="px-2.5 py-0.5 text-xs font-mono font-black rounded-full bg-[#E2457B]/15 text-[#E2457B]">Lane A</span>
+              <span class="font-bold text-sm text-[#3A2418]">Fixed 700 ms Silence Timer</span>
+              <span class="text-xs text-[#7A5E50]">(Standard IVR Baseline)</span>
             </div>
             <div class="flex items-center gap-4 text-xs font-mono tabular-nums">
-              <span class="text-red-400 font-bold">False Cutoffs: <span id="laneA-cutoffs" class="text-base font-black">0</span></span>
-              <span class="text-slate-400">Dead Air: <span id="laneA-deadair" class="font-bold">0.0s</span></span>
-              <span class="text-slate-400">Latency: <span id="laneA-latency">--</span></span>
+              <span class="text-[#E2457B] font-black">False Cutoffs: <span id="laneA-cutoffs" class="text-base">0</span></span>
+              <span class="text-[#7A5E50]">Dead Air: <span id="laneA-deadair" class="font-bold">0.0s</span></span>
+              <span class="text-[#7A5E50]">Latency: <span id="laneA-latency">--</span></span>
             </div>
           </div>
 
-          <!-- Activity Bar -->
-          <div class="relative h-10 bg-[#070B10] rounded-lg overflow-hidden border border-white/[0.06] flex items-center px-3">
-            <div id="laneA-progress" class="absolute left-0 top-0 bottom-0 bg-red-500/25 w-0 transition-all"></div>
+          <!-- Capsule Track -->
+          <div class="relative h-10 bg-white rounded-full overflow-hidden border border-[#E2457B]/20 flex items-center px-4 shadow-inner">
+            <div id="laneA-progress" class="absolute left-0 top-0 bottom-0 bg-[#E2457B]/25 w-0 transition-all"></div>
             <div class="relative w-full flex items-center justify-between z-10 text-xs font-mono">
-              <span id="laneA-status-text" class="text-slate-500 italic">Idle</span>
+              <span id="laneA-status-text" class="text-[#7A5E50] italic">Idle</span>
             </div>
-            <div id="laneA-cutoff-badge" class="hidden absolute right-3 px-2.5 py-1 rounded bg-red-600 text-white font-black text-xs cut-shake-anim shadow-lg">
+            <div id="laneA-cutoff-badge" class="hidden absolute right-4 px-3 py-1 rounded-full bg-[#E2457B] text-white font-black text-xs cut-shake shadow-md">
               ⚠️ CUT OFF SPEAKER
             </div>
           </div>
         </div>
 
-        <!-- LANE B: Longer 2000ms Fixed Timer -->
-        <div id="lane-b-card" class="p-4 rounded-xl border border-amber-500/30 bg-amber-950/20 space-y-2 transition-all">
+        <!-- LANE B: Longer 2000ms Fixed Timer (Turmeric Amber ▲) -->
+        <div id="lane-b-card" class="p-4 rounded-2xl border border-[#F4A62A]/40 bg-[#F4A62A]/[0.08] space-y-2 transition-all">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 text-xs font-mono font-black rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">Lane B</span>
-              <span class="font-bold text-sm text-white">Fixed 2,000 ms Silence Timer</span>
-              <span class="text-xs text-slate-400">(Extended Static Timer)</span>
+              <span class="w-6 h-6 rounded-md bg-[#F4A62A] text-white flex items-center justify-center font-bold text-xs">▲</span>
+              <span class="px-2.5 py-0.5 text-xs font-mono font-black rounded-full bg-[#F4A62A]/20 text-[#D9774B]">Lane B</span>
+              <span class="font-bold text-sm text-[#3A2418]">Fixed 2,000 ms Silence Timer</span>
+              <span class="text-xs text-[#7A5E50]">(Extended Static Timer)</span>
             </div>
             <div class="flex items-center gap-4 text-xs font-mono tabular-nums">
-              <span class="text-amber-400 font-bold">False Cutoffs: <span id="laneB-cutoffs" class="text-base font-black">0</span></span>
-              <span class="text-slate-400">Dead Air: <span id="laneB-deadair" class="font-bold">0.0s</span></span>
-              <span class="text-slate-400">Latency: <span id="laneB-latency">--</span></span>
+              <span class="text-[#D9774B] font-black">False Cutoffs: <span id="laneB-cutoffs" class="text-base">0</span></span>
+              <span class="text-[#7A5E50]">Dead Air: <span id="laneB-deadair" class="font-bold">0.0s</span></span>
+              <span class="text-[#7A5E50]">Latency: <span id="laneB-latency">--</span></span>
             </div>
           </div>
 
-          <!-- Activity Bar -->
-          <div class="relative h-10 bg-[#070B10] rounded-lg overflow-hidden border border-white/[0.06] flex items-center px-3">
-            <div id="laneB-progress" class="absolute left-0 top-0 bottom-0 bg-amber-500/25 w-0 transition-all"></div>
+          <!-- Capsule Track -->
+          <div class="relative h-10 bg-white rounded-full overflow-hidden border border-[#F4A62A]/25 flex items-center px-4 shadow-inner">
+            <div id="laneB-progress" class="absolute left-0 top-0 bottom-0 bg-[#F4A62A]/25 w-0 transition-all"></div>
             <div class="relative w-full flex items-center justify-between z-10 text-xs font-mono">
-              <span id="laneB-status-text" class="text-slate-500 italic">Idle</span>
+              <span id="laneB-status-text" class="text-[#7A5E50] italic">Idle</span>
             </div>
-            <div id="laneB-cutoff-badge" class="hidden absolute right-3 px-2.5 py-1 rounded bg-amber-600 text-white font-black text-xs cut-shake-anim shadow-lg">
+            <div id="laneB-cutoff-badge" class="hidden absolute right-4 px-3 py-1 rounded-full bg-[#FF7A33] text-white font-black text-xs cut-shake shadow-md">
               ⚠️ 2.5s PAUSE CUT OFF
             </div>
-            <div id="laneB-deadair-badge" class="hidden absolute right-3 px-2.5 py-1 rounded bg-amber-500 text-[#070B10] font-black text-xs shadow-lg">
+            <div id="laneB-deadair-badge" class="hidden absolute right-4 px-3 py-1 rounded-full bg-[#F4A62A] text-white font-black text-xs shadow-md">
               ⏳ 2.0s DEAD AIR ON FLUENT
             </div>
           </div>
         </div>
 
-        <!-- LANE C: Dhavni Adaptive Turn-Taking -->
-        <div id="lane-c-card" class="p-4 rounded-xl border-2 border-[#2EE6C5] bg-[#2EE6C5]/10 space-y-2 shadow-lg shadow-[#2EE6C5]/5 transition-all">
+        <!-- LANE C: Dhavni Adaptive Engine (Peacock Teal ●) -->
+        <div id="lane-c-card" class="p-4 rounded-2xl border-2 border-[#0E8E8E] bg-[#0E8E8E]/[0.08] space-y-2 shadow-lg shadow-[#0E8E8E]/10 transition-all">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 text-xs font-mono font-black rounded bg-[#2EE6C5] text-[#070B10]">Lane C</span>
-              <span class="font-bold text-sm text-white">Dhavni (Adaptive Voice Agent)</span>
-              <span class="text-xs text-[#2EE6C5] font-mono font-bold bg-[#2EE6C5]/15 px-2.5 py-0.5 rounded-full border border-[#2EE6C5]/30">
-                Live Wait Threshold: <strong id="laneC-live-thresh" class="text-white tabular-nums">1,500 ms</strong>
+              <span class="w-6 h-6 rounded-full bg-[#0E8E8E] text-white flex items-center justify-center font-bold text-xs">●</span>
+              <span class="px-2.5 py-0.5 text-xs font-mono font-black rounded-full bg-[#0E8E8E] text-white">Lane C</span>
+              <span class="font-bold text-sm text-[#35307A]">Dhavni (Adaptive Voice Agent)</span>
+              <span class="text-xs text-[#0E8E8E] font-mono font-bold bg-white px-3 py-0.5 rounded-full border border-[#0E8E8E]/30 shadow-xs">
+                Live Wait Threshold: <strong id="laneC-live-thresh" class="text-[#35307A] tabular-nums font-black">1,500 ms</strong>
               </span>
             </div>
             <div class="flex items-center gap-4 text-xs font-mono tabular-nums">
-              <span class="text-[#2EE6C5] font-bold">False Cutoffs: <span id="laneC-cutoffs" class="text-base font-black">0</span></span>
-              <span class="text-slate-400">Dead Air: <span id="laneC-deadair" class="font-bold">0.0s</span></span>
-              <span class="text-slate-400">Latency: <span id="laneC-latency" class="font-bold text-[#2EE6C5]">--</span></span>
+              <span class="text-[#0E8E8E] font-black">False Cutoffs: <span id="laneC-cutoffs" class="text-base">0</span></span>
+              <span class="text-[#7A5E50]">Dead Air: <span id="laneC-deadair" class="font-bold">0.0s</span></span>
+              <span class="text-[#7A5E50]">Latency: <span id="laneC-latency" class="font-bold text-[#0E8E8E]">--</span></span>
             </div>
           </div>
 
-          <!-- Activity Bar -->
-          <div class="relative h-10 bg-[#070B10] rounded-lg overflow-hidden border border-[#2EE6C5]/30 flex items-center px-3">
-            <div id="laneC-progress" class="absolute left-0 top-0 bottom-0 bg-[#2EE6C5]/30 w-0 transition-all"></div>
+          <!-- Capsule Track -->
+          <div class="relative h-10 bg-white rounded-full overflow-hidden border border-[#0E8E8E]/30 flex items-center px-4 shadow-inner">
+            <div id="laneC-progress" class="absolute left-0 top-0 bottom-0 bg-[#0E8E8E]/30 w-0 transition-all"></div>
             <div class="relative w-full flex items-center justify-between z-10 text-xs font-mono">
-              <span id="laneC-status-text" class="text-[#2EE6C5] font-medium italic">Ready to adapt</span>
+              <span id="laneC-status-text" class="text-[#0E8E8E] font-bold italic">Ready to adapt</span>
             </div>
-            <div id="laneC-success-badge" class="hidden absolute right-3 px-3 py-1 rounded bg-[#2EE6C5] text-[#070B10] font-black text-xs shadow-lg flex items-center gap-1.5">
+            <div id="laneC-success-badge" class="hidden absolute right-4 px-3.5 py-1 rounded-full bg-[#0E8E8E] text-white font-black text-xs shadow-md flex items-center gap-1.5">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               HELD TURN OPEN (0 CUTOFFS)
             </div>
           </div>
 
-          <!-- "Why is it waiting?" Diagnostic Expandable Drawer -->
-          <details class="text-xs text-slate-300 pt-1 group">
-            <summary class="cursor-pointer font-mono font-semibold text-[#2EE6C5] hover:underline select-none flex items-center gap-1.5">
+          <!-- "Why is it waiting?" Live Diagnostic Mathematical Breakdown -->
+          <details class="text-xs text-[#7A5E50] pt-1 group">
+            <summary class="cursor-pointer font-mono font-bold text-[#0E8E8E] hover:underline select-none flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90 fill-current" viewBox="0 0 20 20"><path d="M6 6L14 10L6 14Z"/></svg>
-              <span>Why is Dhavni waiting? Live Math &amp; Syntactic Reasoning</span>
+              <span>Why is Dhavni waiting? Live Mathematical Breakdown</span>
             </summary>
             
-            <div class="mt-2.5 p-3.5 rounded-xl bg-[#070B10] border border-white/[0.08] space-y-2 font-mono text-[11px] text-slate-300">
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <div class="p-2 rounded bg-slate-900 border border-white/[0.06]">
-                  <span class="text-slate-500 block">Estimated P90:</span>
-                  <strong id="diag-p90" class="text-white text-sm">1,100 ms</strong>
+            <div class="mt-2.5 p-4 rounded-2xl bg-white border border-[#E8B48A]/40 space-y-2 font-mono text-[11px] text-[#3A2418]">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="p-2.5 rounded-xl bg-[#FFF6EC] border border-[#E8B48A]/30">
+                  <span class="text-[#7A5E50] block text-[10px]">Estimated P90:</span>
+                  <strong id="diag-p90" class="text-[#35307A] text-sm">1,100 ms</strong>
                 </div>
-                <div class="p-2 rounded bg-slate-900 border border-white/[0.06]">
-                  <span class="text-slate-500 block">Base (1.6 × P90):</span>
-                  <strong id="diag-base" class="text-white text-sm">1,760 ms</strong>
+                <div class="p-2.5 rounded-xl bg-[#FFF6EC] border border-[#E8B48A]/30">
+                  <span class="text-[#7A5E50] block text-[10px]">Base (1.6 × P90):</span>
+                  <strong id="diag-base" class="text-[#35307A] text-sm">1,760 ms</strong>
                 </div>
-                <div class="p-2 rounded bg-slate-900 border border-white/[0.06]">
-                  <span class="text-slate-500 block">Syntax Bonus:</span>
-                  <strong id="diag-syntax" class="text-[#2EE6C5] text-sm">+600 ms</strong>
+                <div class="p-2.5 rounded-xl bg-[#FFF6EC] border border-[#E8B48A]/30">
+                  <span class="text-[#7A5E50] block text-[10px]">Syntax Bonus:</span>
+                  <strong id="diag-syntax" class="text-[#0E8E8E] text-sm">+600 ms</strong>
                 </div>
-                <div class="p-2 rounded bg-slate-900 border border-white/[0.06]">
-                  <span class="text-slate-500 block">Effort Bonus:</span>
-                  <strong id="diag-effort" class="text-[#2EE6C5] text-sm">+400 ms</strong>
+                <div class="p-2.5 rounded-xl bg-[#FFF6EC] border border-[#E8B48A]/30">
+                  <span class="text-[#7A5E50] block text-[10px]">Effort Bonus:</span>
+                  <strong id="diag-effort" class="text-[#0E8E8E] text-sm">+400 ms</strong>
                 </div>
               </div>
-              <div class="p-2 rounded bg-slate-900 border border-white/[0.06] flex items-center justify-between text-xs">
-                <span>Total Dynamic Silence Threshold:</span>
-                <span class="text-[#2EE6C5] font-black font-mono text-sm" id="diag-total">clamp(1.6×P90, 900, 3500) + 600 + 400 = 2,760 ms</span>
+              <div class="p-2.5 rounded-xl bg-[#FFE0C8]/50 border border-[#E8B48A]/40 flex items-center justify-between text-xs font-bold">
+                <span class="text-[#35307A]">Live Adapted Silence Threshold:</span>
+                <span class="text-[#0E8E8E] font-black text-sm" id="diag-total">clamp(1.6×P90, 900, 3500) + 600 + 400 = 2,760 ms</span>
               </div>
             </div>
           </details>
         </div>
 
-        <!-- Comparative Benchmark Verdict Strip -->
-        <div class="p-3 bg-[#070B10] rounded-xl border border-white/[0.08] flex flex-wrap items-center justify-between text-xs font-mono text-slate-400 gap-2">
-          <span>Benchmark Outcome on Test Timeline:</span>
+        <!-- Verdict Capsule Bar -->
+        <div class="p-3.5 bg-white rounded-2xl border border-[#E8B48A]/40 flex flex-wrap items-center justify-between text-xs font-mono text-[#7A5E50] gap-2 shadow-xs">
+          <span class="font-bold">Test Timeline Outcome:</span>
           <div class="flex flex-wrap items-center gap-3">
-            <span class="text-red-400 font-bold">Lane A: 3 Cutoffs</span>
+            <span class="text-[#E2457B] font-bold">■ Lane A: 3 False Cutoffs</span>
             <span>•</span>
-            <span class="text-amber-400 font-bold">Lane B: 1 Cutoff + 2.0s Dead Air</span>
+            <span class="text-[#D9774B] font-bold">▲ Lane B: 1 Cutoff + 2.0s Dead Air</span>
             <span>•</span>
-            <span class="text-[#2EE6C5] font-black">Lane C (Dhavni): 0 Cutoffs</span>
+            <span class="text-[#0E8E8E] font-black">● Lane C (Dhavni): 0 Cutoffs</span>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SECTION 2: SPEECH-EFFORT TELEMETRY DASHBOARD ==================== -->
-      <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+      <!-- ==================== SPEECH-EFFORT TELEMETRY DASHBOARD ==================== -->
+      <section class="card-warm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B48A]/40 pb-3">
           <div>
-            <h3 class="text-lg font-black text-white flex items-center gap-2">
+            <h3 class="text-xl font-black text-[#35307A] flex items-center gap-2">
               <span>Speech-Effort Telemetry Engine</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#2EE6C5]/10 text-[#2EE6C5] border border-[#2EE6C5]/20">0–100 Acoustic Index</span>
+              <span class="text-xs font-mono px-3 py-0.5 rounded-full bg-[#0E8E8E]/10 text-[#0E8E8E] border border-[#0E8E8E]/30 font-bold">
+                0–100 Acoustic Index
+              </span>
             </h3>
-            <p class="text-xs text-slate-400">
-              Continuously calibrated relative to speaker's own baseline. <strong>Non-diagnostic supportive behavioral trends only.</strong>
+            <p class="text-xs text-[#7A5E50]">
+              Relative to speaker's own baseline. <strong>Non-diagnostic supportive behavioral trends only.</strong>
             </p>
           </div>
         </div>
 
-        <!-- Metric Cards Grid -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3.5">
           
           <!-- Gauge Card -->
-          <div class="p-4 rounded-xl bg-[#070B10] border border-white/[0.08] flex flex-col items-center justify-center text-center col-span-2 md:col-span-1">
-            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-bold">Effort Index</div>
+          <div class="p-4 rounded-2xl bg-white border border-[#E8B48A]/40 flex flex-col items-center justify-center text-center col-span-2 md:col-span-1 shadow-xs">
+            <div class="text-[11px] font-mono text-[#7A5E50] uppercase font-bold tracking-wider">Effort Index</div>
             <div class="relative w-20 h-20 my-2 flex items-center justify-center">
               <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                <path class="text-slate-800" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                <path id="effort-gauge-ring" class="text-[#2EE6C5] transition-all duration-500" stroke-dasharray="72, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="text-[#FFE0C8]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path id="effort-gauge-ring" class="text-[#FF7A33] transition-all duration-500" stroke-dasharray="72, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
               </svg>
               <div class="absolute inset-0 flex items-center justify-center flex-col">
-                <span id="effort-index-val" class="text-xl font-mono font-black text-white tabular-nums">72</span>
-                <span class="text-[9px] text-slate-500 font-mono">/ 100</span>
+                <span id="effort-index-val" class="text-xl font-mono font-black text-[#35307A] tabular-nums">72</span>
+                <span class="text-[9px] text-[#7A5E50] font-mono font-bold">/ 100</span>
               </div>
             </div>
-            <span id="effort-tier-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-red-950/80 text-red-400 border border-red-800/60">
+            <span id="effort-tier-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-[#FF7A33]/15 text-[#FF7A33] border border-[#FF7A33]/30">
               High Effort
             </span>
           </div>
 
           <!-- Speaking Rate -->
-          <div class="p-3.5 rounded-xl bg-[#070B10] border border-white/[0.08] flex flex-col justify-between">
-            <span class="text-[11px] font-mono text-slate-400 font-bold uppercase">Speaking Rate</span>
+          <div class="p-4 rounded-2xl bg-white border border-[#E8B48A]/40 flex flex-col justify-between shadow-xs">
+            <span class="text-[11px] font-mono text-[#7A5E50] font-bold uppercase">Speaking Rate</span>
             <div class="my-1">
-              <span id="stat-rate" class="text-2xl font-mono font-black text-white tabular-nums">1.2</span>
-              <span class="text-xs text-slate-500 font-mono">wps</span>
+              <span id="stat-rate" class="text-2xl font-mono font-black text-[#35307A] tabular-nums">1.2</span>
+              <span class="text-xs text-[#7A5E50] font-mono font-bold">wps</span>
             </div>
-            <span class="text-[10px] text-red-400 font-mono">Collapsed (&lt;2.0 wps)</span>
+            <span class="text-[10px] text-[#E2457B] font-mono font-bold">Collapsed (&lt;2.0 wps)</span>
           </div>
 
-          <!-- Pause-to-Speech Ratio -->
-          <div class="p-3.5 rounded-xl bg-[#070B10] border border-white/[0.08] flex flex-col justify-between">
-            <span class="text-[11px] font-mono text-slate-400 font-bold uppercase">Pause Ratio</span>
+          <!-- Pause Ratio -->
+          <div class="p-4 rounded-2xl bg-white border border-[#E8B48A]/40 flex flex-col justify-between shadow-xs">
+            <span class="text-[11px] font-mono text-[#7A5E50] font-bold uppercase">Pause Ratio</span>
             <div class="my-1">
-              <span id="stat-pause" class="text-2xl font-mono font-black text-white tabular-nums">48%</span>
+              <span id="stat-pause" class="text-2xl font-mono font-black text-[#35307A] tabular-nums">48%</span>
             </div>
-            <span class="text-[10px] text-red-400 font-mono">Elevated (&gt;45% pause)</span>
+            <span class="text-[10px] text-[#E2457B] font-mono font-bold">Elevated (&gt;45% pause)</span>
           </div>
 
-          <!-- Breath-Group Duration -->
-          <div class="p-3.5 rounded-xl bg-[#070B10] border border-white/[0.08] flex flex-col justify-between">
-            <span class="text-[11px] font-mono text-slate-400 font-bold uppercase">Breath-Group</span>
+          <!-- Breath-Group -->
+          <div class="p-4 rounded-2xl bg-white border border-[#E8B48A]/40 flex flex-col justify-between shadow-xs">
+            <span class="text-[11px] font-mono text-[#7A5E50] font-bold uppercase">Breath-Group</span>
             <div class="my-1">
-              <span id="stat-breath" class="text-2xl font-mono font-black text-white tabular-nums">1.4s</span>
+              <span id="stat-breath" class="text-2xl font-mono font-black text-[#35307A] tabular-nums">1.4s</span>
             </div>
-            <span class="text-[10px] text-amber-400 font-mono">Shortened phonation</span>
+            <span class="text-[10px] text-[#F4A62A] font-mono font-bold">Shortened phonation</span>
           </div>
 
-          <!-- Cough Bursts Detected -->
-          <div class="p-3.5 rounded-xl bg-[#070B10] border border-white/[0.08] flex flex-col justify-between">
-            <span class="text-[11px] font-mono text-slate-400 font-bold uppercase">Cough Bursts</span>
+          <!-- Cough Markers -->
+          <div class="p-4 rounded-2xl bg-white border border-[#E8B48A]/40 flex flex-col justify-between shadow-xs">
+            <span class="text-[11px] font-mono text-[#7A5E50] font-bold uppercase">Cough Bursts</span>
             <div class="my-1">
-              <span id="stat-coughs" class="text-2xl font-mono font-black text-white tabular-nums">2</span>
+              <span id="stat-coughs" class="text-2xl font-mono font-black text-[#35307A] tabular-nums">2</span>
             </div>
-            <span class="text-[10px] text-slate-400 font-mono">Acoustic peaks</span>
+            <span class="text-[10px] text-[#7A5E50] font-mono font-bold">Acoustic peaks</span>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SECTION 3: DIALOGUE STATE MACHINE & ADAPTATION ==================== -->
-      <section class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+      <!-- ==================== ADAPTIVE DIALOGUE STATE MACHINE ==================== -->
+      <section class="card-warm p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B48A]/40 pb-3">
           <div>
-            <h3 class="text-lg font-black text-white">Adaptive Dialogue State Machine</h3>
-            <p class="text-xs text-slate-400">Paces conversation, offers reassuring cadence, and simplifies open questions into yes/no choices.</p>
+            <h3 class="text-xl font-black text-[#35307A]">Adaptive Dialogue State Machine</h3>
+            <p class="text-xs text-[#7A5E50]">Speaks calm reassurance, shortens questions, and switches to yes/no choices upon elevated vocal effort.</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-400 font-mono">Current State:</span>
-            <span id="state-name-display" class="px-2.5 py-0.5 rounded font-mono text-xs font-bold bg-[#2EE6C5]/10 text-[#2EE6C5] border border-[#2EE6C5]/30">
+            <span class="text-xs text-[#7A5E50] font-mono font-bold">Current State:</span>
+            <span id="state-name-display" class="px-3 py-0.5 rounded-full font-mono text-xs font-bold bg-[#FF7A33]/15 text-[#FF7A33] border border-[#FF7A33]/30">
               RED FLAG
             </span>
           </div>
         </div>
 
         <!-- 7-Stage Stepper -->
-        <div class="grid grid-cols-2 sm:grid-cols-7 gap-2 text-center text-xs font-mono font-semibold">
-          <div id="stepper-step-1" class="p-2 rounded-lg bg-slate-900 border border-white/[0.06] text-slate-500">1. Greeting</div>
-          <div id="stepper-step-2" class="p-2 rounded-lg bg-slate-900 border border-white/[0.06] text-slate-500">2. Listening</div>
-          <div id="stepper-step-3" class="p-2 rounded-lg bg-slate-900 border border-white/[0.06] text-slate-500">3. Effort Rising</div>
-          <div id="stepper-step-4" class="p-2 rounded-lg bg-slate-900 border border-white/[0.06] text-slate-500">4. Simplified</div>
-          <div id="stepper-step-5" class="p-2 rounded-lg bg-red-950/80 border border-red-500/50 text-red-300 font-bold shadow-md">5. Red Flag</div>
-          <div id="stepper-step-6" class="p-2 rounded-lg bg-slate-900 border border-white/[0.06] text-slate-500">6. Summary</div>
-          <div id="stepper-step-7" class="p-2 rounded-lg bg-slate-900 border border-white/[0.06] text-slate-500">7. Readback</div>
+        <div class="grid grid-cols-2 sm:grid-cols-7 gap-2 text-center text-xs font-mono font-bold">
+          <div id="stepper-step-1" class="p-2.5 rounded-2xl bg-white border border-[#E8B48A]/30 text-[#7A5E50]">1. Greeting</div>
+          <div id="stepper-step-2" class="p-2.5 rounded-2xl bg-white border border-[#E8B48A]/30 text-[#7A5E50]">2. Listening</div>
+          <div id="stepper-step-3" class="p-2.5 rounded-2xl bg-white border border-[#E8B48A]/30 text-[#7A5E50]">3. Effort Rising</div>
+          <div id="stepper-step-4" class="p-2.5 rounded-2xl bg-white border border-[#E8B48A]/30 text-[#7A5E50]">4. Simplified</div>
+          <div id="stepper-step-5" class="p-2.5 rounded-2xl bg-[#FF7A33] text-white font-black shadow-md">5. Red Flag</div>
+          <div id="stepper-step-6" class="p-2.5 rounded-2xl bg-white border border-[#E8B48A]/30 text-[#7A5E50]">6. Summary</div>
+          <div id="stepper-step-7" class="p-2.5 rounded-2xl bg-white border border-[#E8B48A]/30 text-[#7A5E50]">7. Readback</div>
         </div>
 
         <!-- Red Flag Alert Banner -->
-        <div id="red-flag-banner" class="p-3.5 bg-red-950/70 border-2 border-red-500/80 rounded-xl flex items-center justify-between gap-3 text-red-100 shadow-xl">
+        <div id="red-flag-banner" class="p-4 bg-[#FF7A33]/15 border-2 border-[#FF7A33] rounded-2xl flex items-center justify-between gap-3 text-[#3A2418] shadow-sm">
           <div class="flex items-center gap-3">
-            <span class="text-xl">🚨</span>
+            <span class="text-2xl">🚨</span>
             <div>
-              <strong class="text-sm font-bold text-white block">Clinical Red Flag Detected: "seene mein dard" (Chest Pain)</strong>
-              <span class="text-[11px] text-red-300">Priority escalated to URGENT. Deterministic handoff to human clinical triage.</span>
+              <strong class="text-sm font-black text-[#35307A] block">Red Flag Keyword Match: "seene mein dard" (Chest Pain)</strong>
+              <span class="text-xs text-[#3A2418]/80">Priority escalated to URGENT. Immediate handoff to human clinician.</span>
             </div>
           </div>
-          <span class="px-2.5 py-1 rounded bg-red-600 text-white font-mono font-black text-xs">PRIORITY: URGENT</span>
+          <span class="px-3 py-1 rounded-full bg-[#FF7A33] text-white font-mono font-black text-xs shadow-xs">PRIORITY: URGENT</span>
         </div>
 
-        <!-- Spoken Reassurance & Question Box -->
-        <div class="p-4 bg-[#070B10] rounded-xl border border-white/[0.08] space-y-3">
+        <!-- Spoken Reassurance & Question Capsule -->
+        <div class="p-5 bg-white rounded-2xl border border-[#E8B48A]/40 space-y-3 shadow-xs">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">Agent Spoken Audio:</span>
-              <span id="agent-voice-tag" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#2EE6C5]/10 text-[#2EE6C5] border border-[#2EE6C5]/20">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7A5E50]">Agent Spoken Audio:</span>
+              <span id="agent-voice-tag" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#0E8E8E]/10 text-[#0E8E8E] border border-[#0E8E8E]/20">
                 🔊 Local Speech
               </span>
             </div>
-            <button onclick="speakCurrentAgentLine()" class="text-xs font-semibold text-[#2EE6C5] hover:underline flex items-center gap-1.5 active:scale-95 transition">
+            <button onclick="speakCurrentAgentLine()" class="text-xs font-bold text-[#0E8E8E] hover:underline flex items-center gap-1.5 active:scale-95 transition">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
               Replay Audio
             </button>
           </div>
           
-          <p id="agent-spoken-text" class="text-base sm:text-lg font-bold text-white">
+          <p id="agent-spoken-text" class="text-lg font-black text-[#35307A]">
             "घबराइए मत, मैं सुन रही हूँ। आराम से बताइए।"
           </p>
-          <p id="agent-question-text" class="text-xs sm:text-sm text-[#2EE6C5] border-t border-white/[0.06] pt-2 font-medium">
+          <p id="agent-question-text" class="text-sm text-[#0E8E8E] border-t border-[#E8B48A]/30 pt-2 font-bold">
             "चलते समय साँस फूलती है क्या?"
           </p>
 
           <!-- Large Touch Targets: Haan / Nahi (Yes / No) -->
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <button onclick="recordBinaryAnswer('yes')" class="touch-target py-3 rounded-xl bg-[#2EE6C5] hover:bg-[#2EE6C5]/90 text-[#070B10] font-black text-base shadow-lg shadow-[#2EE6C5]/20 flex items-center justify-center gap-2 active:scale-95 transition">
+          <div class="grid grid-cols-2 gap-3.5 pt-2">
+            <button onclick="recordBinaryAnswer('yes')" class="touch-target py-3.5 rounded-full bg-[#0E8E8E] hover:bg-[#0E8E8E]/90 text-white font-black text-base shadow-lg shadow-[#0E8E8E]/25 flex items-center justify-center gap-2 active:scale-95 transition">
               <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               <span id="btn-yes-label">हाँ (Yes)</span>
             </button>
-            <button onclick="recordBinaryAnswer('no')" class="touch-target py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base border border-slate-700 flex items-center justify-center gap-2 active:scale-95 transition">
+            <button onclick="recordBinaryAnswer('no')" class="touch-target py-3.5 rounded-full bg-white hover:bg-[#FFE0C8]/50 text-[#35307A] font-black text-base border border-[#E8B48A] shadow-xs flex items-center justify-center gap-2 active:scale-95 transition">
               <span>✕</span>
               <span id="btn-no-label">नहीं (No)</span>
             </button>
@@ -699,81 +685,80 @@
         </div>
       </section>
 
-      <!-- ==================== SECTION 4: CLINICIAN INTAKE NOTE (SOAP CARD) ==================== -->
-      <!-- High contrast paper-white card contrasting against dark HUD -->
-      <section class="bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-2xl border-l-8 border-red-600 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+      <!-- ==================== CLINICIAN SOAP CARD (WARM HOSPITAL CONSOLE) ==================== -->
+      <section class="card-warm p-6 sm:p-7 border-l-8 border-[#FF7A33] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8B48A]/40 pb-3">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-lg font-black text-slate-900">Clinician Intake Note (SOAP Format)</h3>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-red-100 text-red-800 border border-red-300">
+              <h3 class="text-xl font-black text-[#35307A]">Clinician Intake Note (SOAP Format)</h3>
+              <span class="px-3 py-0.5 rounded-full text-xs font-mono font-black bg-[#FF7A33]/15 text-[#FF7A33] border border-[#FF7A33]/30">
                 PRIORITY: URGENT
               </span>
             </div>
-            <p class="text-xs text-slate-500">Auto-filled from conversation with supportive speech trends. Clinician reviews and completes plan.</p>
+            <p class="text-xs text-[#7A5E50]">Auto-filled from conversation with supportive speech trends. Clinician reviews and completes plan.</p>
           </div>
 
-          <!-- Actions: Copy, Download JSON, Readback -->
+          <!-- Actions -->
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="copySoapNote()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
-              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <button onclick="copySoapNote()" class="px-4 py-2 rounded-full border border-[#E8B48A] bg-white hover:bg-[#FFE0C8]/40 text-[#35307A] text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
+              <svg class="w-4 h-4 text-[#7A5E50]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
               <span id="copy-btn-text">Copy Note</span>
             </button>
-            <button onclick="downloadJsonFhir()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
-              <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <button onclick="downloadJsonFhir()" class="px-4 py-2 rounded-full bg-[#35307A] hover:bg-[#35307A]/90 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               <span>Download FHIR JSON</span>
             </button>
-            <button onclick="readbackSummaryToPatient()" class="px-3 py-1.5 rounded-lg bg-[#0E8F82] hover:bg-[#0E8F82]/90 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <button onclick="readbackSummaryToPatient()" class="px-4 py-2 rounded-full bg-[#0E8E8E] hover:bg-[#0E8E8E]/90 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
               <span>Read Back to Patient</span>
             </button>
           </div>
         </div>
 
-        <!-- 4-Quadrant SOAP Grid -->
+        <!-- 4 Quadrants -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           
           <!-- S: Subjective -->
-          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
-            <strong class="text-teal-900 font-mono font-bold text-xs uppercase tracking-wider block">S — Subjective (Patient's Words)</strong>
-            <p id="soap-s-native" class="text-slate-900 font-bold text-sm">"तीन दिन से सीने में दर्द और साँस फूलती है चलने पर।"</p>
-            <p id="soap-s-en" class="text-slate-600 italic text-xs">Translation: "Chest tightness and breathlessness for 3 days, worsens upon walking."</p>
+          <div class="p-4 bg-white rounded-2xl border border-[#E8B48A]/40 space-y-1.5 shadow-xs">
+            <strong class="text-[#35307A] font-mono font-bold text-xs uppercase tracking-wider block">S — Subjective (Patient's Words)</strong>
+            <p id="soap-s-native" class="text-[#3A2418] font-black text-sm">"तीन दिन से सीने में दर्द और साँस फूलती है चलने पर।"</p>
+            <p id="soap-s-en" class="text-[#7A5E50] italic text-xs">Translation: "Chest tightness and breathlessness for 3 days, worsens upon walking."</p>
           </div>
 
           <!-- O: Objective -->
-          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 font-mono">
-            <strong class="text-teal-900 font-bold text-xs uppercase tracking-wider block font-sans">O — Objective (Speech Telemetry Only)</strong>
-            <ul class="text-slate-800 space-y-1 text-xs">
-              <li>• Speaking Rate: <strong id="soap-rate">1.2 wps</strong> (Baseline: 2.4 wps)</li>
-              <li>• Pause Ratio: <strong id="soap-pause">48%</strong> (Elevated &gt; 45%)</li>
-              <li>• Breath-Group: <strong id="soap-breath">1.4s average</strong></li>
-              <li>• Speech-Effort Index: <strong id="soap-effort">72 / 100 (High)</strong></li>
-              <li class="text-slate-500 italic pt-1 font-sans">• Notice: Supportive trends only. No clinical vitals measured.</li>
+          <div class="p-4 bg-white rounded-2xl border border-[#E8B48A]/40 space-y-1.5 font-mono shadow-xs">
+            <strong class="text-[#35307A] font-bold text-xs uppercase tracking-wider block font-sans">O — Objective (Speech Telemetry Only)</strong>
+            <ul class="text-[#3A2418] space-y-1 text-xs">
+              <li>• Speaking Rate: <strong id="soap-rate" class="text-[#35307A]">1.2 wps</strong> (Baseline: 2.4 wps)</li>
+              <li>• Pause Ratio: <strong id="soap-pause" class="text-[#35307A]">48%</strong> (Elevated &gt; 45%)</li>
+              <li>• Breath-Group: <strong id="soap-breath" class="text-[#35307A]">1.4s average</strong></li>
+              <li>• Speech-Effort Index: <strong id="soap-effort" class="text-[#FF7A33]">72 / 100 (High)</strong></li>
+              <li class="text-[#7A5E50] italic pt-1 font-sans">• Notice: Supportive trends only. No clinical vitals measured.</li>
             </ul>
           </div>
 
           <!-- A: Assessment -->
-          <div class="p-3.5 bg-red-50 rounded-xl border border-red-200 space-y-1.5">
-            <strong class="text-red-900 font-mono font-bold text-xs uppercase tracking-wider block">A — Assessment (Deterministic Triage)</strong>
-            <p class="text-slate-900 font-bold">Suggested Priority: <span class="text-red-700">URGENT</span></p>
-            <p class="text-slate-600 text-xs">Rule fired: Keyword match on <span class="font-mono bg-red-100 px-1 py-0.5 rounded text-red-800 font-bold">"seene mein dard"</span> + exertional dyspnea. Immediate human clinician evaluation recommended.</p>
+          <div class="p-4 bg-[#FF7A33]/10 rounded-2xl border border-[#FF7A33]/30 space-y-1.5 shadow-xs">
+            <strong class="text-[#FF7A33] font-mono font-bold text-xs uppercase tracking-wider block">A — Assessment (Deterministic Triage)</strong>
+            <p class="text-[#3A2418] font-bold">Suggested Priority: <span class="text-[#FF7A33] font-black">URGENT</span></p>
+            <p class="text-[#3A2418]/80 text-xs">Rule fired: Keyword match on <span class="font-mono bg-white px-1.5 py-0.5 rounded-full text-[#FF7A33] font-bold border border-[#FF7A33]/30">"seene mein dard"</span> + exertional dyspnea. Immediate human evaluation recommended.</p>
           </div>
 
           <!-- P: Plan -->
-          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
-            <strong class="text-slate-700 font-mono font-bold text-xs uppercase tracking-wider block">P — Plan (Clinician to complete)</strong>
-            <textarea placeholder="Clinician note: e.g. Immediate 12-lead ECG, blood pressure check, emergency physician consult..." class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-[#0E8F82] h-16"></textarea>
+          <div class="p-4 bg-white rounded-2xl border border-[#E8B48A]/40 space-y-1.5 shadow-xs">
+            <strong class="text-[#7A5E50] font-mono font-bold text-xs uppercase tracking-wider block">P — Plan (Clinician to complete)</strong>
+            <textarea placeholder="Clinician note: e.g. Immediate 12-lead ECG, blood pressure check, emergency physician consult..." class="w-full bg-[#FFF6EC]/50 border border-[#E8B48A]/60 rounded-xl p-2.5 text-xs text-[#3A2418] outline-none focus:ring-2 focus:ring-[#0E8E8E] h-16"></textarea>
           </div>
         </div>
 
-        <!-- Readback Verification Bar -->
-        <div class="p-3 bg-teal-50 rounded-xl border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-slate-700 font-medium">Patient Readback Verification:</span>
+        <!-- Readback Verification -->
+        <div class="p-3.5 bg-[#FFF6EC] rounded-2xl border border-[#E8B48A]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[#3A2418] font-bold">Patient Readback Verification:</span>
           <div class="flex items-center gap-2">
-            <button onclick="patientCorrectionConfirm()" class="px-3 py-1 rounded bg-[#0E8F82] text-white font-bold hover:bg-[#0E8F82]/90 transition">
+            <button onclick="patientCorrectionConfirm()" class="px-4 py-1.5 rounded-full bg-[#0E8E8E] text-white font-bold hover:bg-[#0E8E8E]/90 shadow-xs transition">
               ✓ "Correct / सब ठीक है"
             </button>
-            <button onclick="patientCorrectionWrong()" class="px-3 py-1 rounded bg-amber-100 text-amber-900 font-bold hover:bg-amber-200 transition">
+            <button onclick="patientCorrectionWrong()" class="px-4 py-1.5 rounded-full bg-white border border-[#E8B48A] text-[#35307A] font-bold hover:bg-[#FFE0C8]/40 shadow-xs transition">
               ✎ "That's wrong / कुछ गलत है"
             </button>
           </div>
@@ -782,48 +767,48 @@
 
     </div>
 
-    <!-- ==================== SECTION 2: PATIENT VIEW (KAMLA DEVI EXPERIENCE) ==================== -->
-    <div id="patient-view-container" class="hidden max-w-2xl mx-auto py-8 px-4 space-y-8 text-center">
+    <!-- ==================== VIEW 2: PATIENT INTERFACE (KAMLA DEVI EXPERIENCE) ==================== -->
+    <div id="patient-view-container" class="hidden max-w-xl mx-auto py-10 px-4 space-y-8 text-center">
       
-      <!-- Greeting / Status Pill -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-white/[0.1] text-xs font-mono text-[#2EE6C5]">
-        <span class="w-2 h-2 rounded-full bg-[#2EE6C5] animate-ping"></span>
-        <span>Dhavni is listening to you • ध्‍वनि सुन रही है</span>
+      <!-- Greeting Pill -->
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-[#E8B48A] text-xs font-mono font-bold text-[#0E8E8E] shadow-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0E8E8E] animate-ping"></span>
+        <span>Dhavni is listening • ध्‍वनि सुन रही है</span>
       </div>
 
-      <!-- GLOWING VOICE ORB -->
+      <!-- WARM BREATHING ORB (Concentric Circles in Peacock & Marigold) -->
       <div class="py-6 flex items-center justify-center">
-        <div id="patient-agent-orb" class="w-36 h-36 rounded-full bg-gradient-to-tr from-[#2EE6C5] via-[#0E8F82] to-[#2EE6C5]/70 flex items-center justify-center shadow-2xl shadow-[#2EE6C5]/40 orb-idle cursor-pointer" onclick="speakCurrentAgentLine()">
-          <div class="w-24 h-24 rounded-full bg-[#070B10]/60 backdrop-blur-md flex items-center justify-center text-white">
-            <svg class="w-10 h-10 fill-current text-[#2EE6C5]" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+        <div id="patient-agent-orb" class="w-40 h-40 rounded-full bg-gradient-to-tr from-[#0E8E8E] via-[#FFC857] to-[#F2C6A0] flex items-center justify-center shadow-2xl shadow-[#0E8E8E]/25 orb-breathing cursor-pointer" onclick="speakCurrentAgentLine()">
+          <div class="w-28 h-28 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#35307A] shadow-inner">
+            <svg class="w-12 h-12 fill-current text-[#0E8E8E]" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
           </div>
         </div>
       </div>
 
-      <!-- Spoken Question (Large 28px+ Typography) -->
+      <!-- Spoken Question (28px+ Typography) -->
       <div class="space-y-3">
-        <p id="patient-view-spoken" class="text-2xl sm:text-3xl font-black text-white leading-tight">
+        <p id="patient-view-spoken" class="text-2xl sm:text-3xl font-black text-[#35307A] leading-tight">
           "घबराइए मत, मैं सुन रही हूँ। आराम से बताइए।"
         </p>
-        <p id="patient-view-question" class="text-xl sm:text-2xl font-bold text-[#2EE6C5] pt-1">
+        <p id="patient-view-question" class="text-xl sm:text-2xl font-bold text-[#0E8E8E] pt-1">
           "चलते समय साँस फूलती है क्या?"
         </p>
       </div>
 
-      <!-- Huge 72px Tactile Touch Targets for Breathless Patients -->
-      <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto pt-4">
-        <button onclick="recordBinaryAnswer('yes')" class="touch-target-lg rounded-2xl bg-[#2EE6C5] hover:bg-[#2EE6C5]/90 text-[#070B10] font-black text-2xl shadow-2xl shadow-[#2EE6C5]/30 flex items-center justify-center gap-3 active:scale-95 transition">
+      <!-- Huge 72px Tactile Touch Targets -->
+      <div class="grid grid-cols-2 gap-4 max-w-md mx-auto pt-4">
+        <button onclick="recordBinaryAnswer('yes')" class="touch-target-lg rounded-full bg-[#0E8E8E] hover:bg-[#0E8E8E]/90 text-white font-black text-2xl shadow-xl shadow-[#0E8E8E]/25 flex items-center justify-center gap-3 active:scale-95 transition">
           <svg class="w-8 h-8 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
           <span id="patient-btn-yes">हाँ (Yes)</span>
         </button>
 
-        <button onclick="recordBinaryAnswer('no')" class="touch-target-lg rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-2xl border border-slate-700 flex items-center justify-center gap-3 active:scale-95 transition">
-          <span class="text-red-400">✕</span>
+        <button onclick="recordBinaryAnswer('no')" class="touch-target-lg rounded-full bg-[#D9774B] hover:bg-[#D9774B]/90 text-white font-black text-2xl shadow-xl shadow-[#D9774B]/25 flex items-center justify-center gap-3 active:scale-95 transition">
+          <span>✕</span>
           <span id="patient-btn-no">नहीं (No)</span>
         </button>
       </div>
 
-      <p class="text-xs text-slate-500 font-mono pt-4">
+      <p class="text-xs text-[#7A5E50] font-mono pt-4 font-bold">
         Tap button or speak naturally. Dhavni waits for your breath.
       </p>
     </div>
@@ -831,9 +816,9 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-[#070B10] border-t border-white/[0.08] py-4 text-center text-xs text-slate-400 space-y-1">
-    <p class="font-bold text-slate-300">Dhavni (ध्वनि / ధ్వని) • The voice agent that waits for you</p>
-    <p class="text-[11px] text-slate-500">
+  <footer class="bg-white/80 border-t border-[#E8B48A]/40 py-5 text-center text-xs text-[#7A5E50] space-y-1">
+    <p class="font-bold text-[#35307A]">Dhavni (ध्वनि / ధ్వని) • The voice agent that waits for you</p>
+    <p class="text-[11px] text-[#7A5E50]">
       Safety Disclaimer: Supportive speech trends only relative to speaker's own baseline. <strong>Dhavni never diagnoses.</strong> Acute triage flags trigger immediate handoff to human clinicians.
     </p>
   </footer>
@@ -861,7 +846,6 @@
     let demoSpeed = 1.0; // 1.0 or 0.5 (slow-mo)
     let isRunning = false;
     let timerInterval = null;
-    let animFrameId = null;
 
     // Presets
     const PRESETS = {
@@ -894,7 +878,6 @@
     // --- Cinematic Intro Controller ---
     let introStep = 0;
     function runIntroSequence() {
-      // Check if user already skipped previously
       if (sessionStorage.getItem('dhavni_intro_seen') === 'true') {
         skipIntro();
         return;
@@ -931,7 +914,6 @@
       }
     }
 
-    // Keyboard escape to skip
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') skipIntro();
     });
@@ -947,13 +929,13 @@
       if (mode === 'patient') {
         labContainer.classList.add('hidden');
         patientContainer.classList.remove('hidden');
-        patientBtn.className = 'px-3.5 py-1.5 rounded-lg bg-[#2EE6C5] text-[#070B10] font-black shadow-md transition flex items-center gap-1.5';
-        labBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-1.5';
+        patientBtn.className = 'px-4 py-1.5 rounded-full bg-[#35307A] text-white font-bold shadow-md transition flex items-center gap-1.5';
+        labBtn.className = 'px-4 py-1.5 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition flex items-center gap-1.5';
       } else {
         patientContainer.classList.add('hidden');
         labContainer.classList.remove('hidden');
-        labBtn.className = 'px-3.5 py-1.5 rounded-lg bg-[#2EE6C5] text-[#070B10] font-black shadow-md transition flex items-center gap-1.5';
-        patientBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition flex items-center gap-1.5';
+        labBtn.className = 'px-4 py-1.5 rounded-full bg-[#35307A] text-white font-bold shadow-md transition flex items-center gap-1.5';
+        patientBtn.className = 'px-4 py-1.5 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition flex items-center gap-1.5';
       }
     }
 
@@ -962,11 +944,11 @@
       const btn1 = document.getElementById('speed-1x');
       const btn05 = document.getElementById('speed-05x');
       if (speed === 1.0) {
-        btn1.className = 'px-2 py-1 rounded bg-[#2EE6C5]/20 text-[#2EE6C5] font-bold';
-        btn05.className = 'px-2 py-1 rounded text-slate-400 hover:text-white';
+        btn1.className = 'px-3 py-1 rounded-full bg-[#35307A] text-white font-bold';
+        btn05.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A]';
       } else {
-        btn05.className = 'px-2 py-1 rounded bg-[#2EE6C5]/20 text-[#2EE6C5] font-bold';
-        btn1.className = 'px-2 py-1 rounded text-slate-400 hover:text-white';
+        btn05.className = 'px-3 py-1 rounded-full bg-[#35307A] text-white font-bold';
+        btn1.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A]';
       }
       showToast(`Playback speed set to ${speed}x`);
     }
@@ -975,8 +957,8 @@
     function showToast(msg) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900 border border-[#2EE6C5]/40 text-[#2EE6C5] font-mono text-xs font-bold shadow-2xl transition-all duration-300 transform translate-y-4 opacity-0 flex items-center gap-2';
-      toast.innerHTML = `<span>⚡</span><span>${msg}</span>`;
+      toast.className = 'px-4 py-3 rounded-2xl bg-white border border-[#E8B48A] text-[#35307A] font-bold text-xs shadow-2xl transition-all duration-300 transform translate-y-4 opacity-0 flex items-center gap-2';
+      toast.innerHTML = `<span class="text-[#0E8E8E]">●</span><span>${msg}</span>`;
       container.appendChild(toast);
       setTimeout(() => { toast.classList.remove('translate-y-4', 'opacity-0'); }, 10);
       setTimeout(() => {
@@ -995,7 +977,7 @@
       }
 
       recordPause(durMs) {
-        if (currentSpeaker === 'asha') return; // Isolate ASHA speech
+        if (currentSpeaker === 'asha') return;
         this.pauses.push(durMs);
         if (this.pauses.length > 1) {
           const sorted = [...this.pauses].sort((a,b) => a - b);
@@ -1005,19 +987,15 @@
       }
 
       computeThreshold(partialText, effortIndex) {
-        // wait_ms = clamp(1.6 * P90, 900, 3500)
         let base = Math.min(Math.max(1.6 * this.P90, 900), 3500);
         
-        // Mid-clause syntax bonus (+600ms)
         let syntaxBonus = 0;
         const trimmed = (partialText || '').trim().toLowerCase();
         if (trimmed.endsWith('aur') || trimmed.endsWith('se') || trimmed.endsWith('mein') || trimmed.endsWith('ki') || !trimmed.endsWith('hai')) {
           syntaxBonus = 600;
         }
 
-        // Effort check (+400ms)
         let effortBonus = (effortIndex > 50) ? 400 : 0;
-
         let total = (base + syntaxBonus + effortBonus) * Math.pow(1.2, this.cutoffCount);
         this.currentWaitMs = Math.round(total);
 
@@ -1047,7 +1025,6 @@
     // --- 60fps Canvas Waveform Renderer ---
     const canvas = document.getElementById('waveform-canvas');
     const ctx = canvas.getContext('2d');
-    let waveformProgress = 0; // 0 to 1
 
     function drawWaveform(progress, isSpeaking) {
       if (!canvas) return;
@@ -1055,38 +1032,37 @@
       const h = canvas.height = canvas.offsetHeight * window.devicePixelRatio;
       ctx.clearRect(0, 0, w, h);
 
-      // Background grid lines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      // Baseline
+      ctx.strokeStyle = 'rgba(232, 180, 138, 0.35)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, h / 2);
       ctx.lineTo(w, h / 2);
       ctx.stroke();
 
-      // Audio waveform line
-      ctx.lineWidth = 2 * window.devicePixelRatio;
-      ctx.strokeStyle = isSpeaking ? '#2EE6C5' : 'rgba(255, 255, 255, 0.2)';
-      ctx.beginPath();
-
+      // Rounded waveform bars
       const numBars = 120;
+      ctx.fillStyle = isSpeaking ? '#0E8E8E' : 'rgba(232, 180, 138, 0.45)';
+
       for (let i = 0; i < numBars; i++) {
         const x = (i / numBars) * w;
-        let amp = 0.1;
+        let amp = 0.12;
         if (isSpeaking && (i / numBars) <= progress) {
-          amp = Math.sin(i * 0.4 + Date.now() * 0.01) * 0.4 + Math.random() * 0.3;
+          amp = Math.sin(i * 0.4 + Date.now() * 0.01) * 0.4 + Math.random() * 0.35;
         }
-        const barH = amp * (h * 0.4);
-        ctx.moveTo(x, h/2 - barH);
-        ctx.lineTo(x, h/2 + barH);
+        const barH = amp * (h * 0.38);
+        const barW = (w / numBars) * 0.6;
+        ctx.beginPath();
+        ctx.roundRect(x, h/2 - barH, barW, barH * 2, 4 * window.devicePixelRatio);
+        ctx.fill();
       }
-      ctx.stroke();
 
-      // Playhead vertical needle
+      // Playhead vertical line in Peacock Teal
       const playheadX = progress * w;
-      ctx.strokeStyle = '#2EE6C5';
-      ctx.lineWidth = 2 * window.devicePixelRatio;
-      ctx.shadowColor = '#2EE6C5';
-      ctx.shadowBlur = 8;
+      ctx.strokeStyle = '#0E8E8E';
+      ctx.lineWidth = 2.5 * window.devicePixelRatio;
+      ctx.shadowColor = '#0E8E8E';
+      ctx.shadowBlur = 6;
       ctx.beginPath();
       ctx.moveTo(playheadX, 0);
       ctx.lineTo(playheadX, h);
@@ -1099,12 +1075,10 @@
       if (isRunning) return;
       isRunning = true;
 
-      // Update button state
       const btn = document.getElementById('play-demo-btn');
       btn.classList.add('opacity-75', 'cursor-not-allowed');
       document.getElementById('play-btn-text').innerText = "Running Three-Lane Simulation...";
 
-      // Reset counters & HUD
       ['laneA', 'laneB', 'laneC'].forEach(l => {
         document.getElementById(l + '-cutoffs').innerText = "0";
         document.getElementById(l + '-deadair').innerText = "0.0s";
@@ -1115,7 +1089,7 @@
       document.getElementById('laneB-cutoff-badge').classList.add('hidden');
       document.getElementById('laneB-deadair-badge').classList.add('hidden');
       document.getElementById('laneC-success-badge').classList.add('hidden');
-      document.getElementById('laneC-card').classList.remove('threshold-bump');
+      document.getElementById('lane-c-card').classList.remove('threshold-pulse');
 
       const presetKey = document.getElementById('preset-selector').value;
       const preset = PRESETS[presetKey];
@@ -1127,18 +1101,16 @@
       let timeInEvent = 0;
       let partialTranscript = "";
 
-      // Metrics
       let aCutoffs = 0, bCutoffs = 0, cCutoffs = 0;
       let bDeadAir = 0;
       let currentSilenceMs = 0;
-      let speakingRate = 1.2;
       let effortScore = 72;
 
       engine.reset();
       updateDiagnosticPanel(engine.P90, 1.6*engine.P90, 600, 400, 2760);
       updateState(1, 'LISTENING');
 
-      const intervalStep = 50; // ms step
+      const intervalStep = 50;
       timerInterval = setInterval(() => {
         currentTimeMs += intervalStep * demoSpeed;
         timeInEvent += intervalStep * demoSpeed;
@@ -1149,12 +1121,10 @@
           return;
         }
 
-        // Timeline Clock
         const secDisplay = (currentTimeMs / 1000).toFixed(1);
         const totalSec = (totalTimeMs / 1000).toFixed(1);
         document.getElementById('timeline-clock').innerText = `${secDisplay}s / ${totalSec}s`;
 
-        // Progress percentage
         const pct = Math.min((currentTimeMs / totalTimeMs) * 100, 100);
         document.getElementById('laneA-progress').style.width = pct + "%";
         document.getElementById('laneB-progress').style.width = pct + "%";
@@ -1167,56 +1137,53 @@
           currentSilenceMs = 0;
           const textChunk = (currentLanguage === 'te') ? currentEvent.telugu : currentEvent.text;
           document.getElementById('active-transcript-display').innerHTML = 
-            `<span class="text-[#2EE6C5] font-bold">🗣️ Speaking:</span> "${textChunk}"`;
+            `<span class="text-[#0E8E8E] font-bold">🗣️ Speaking:</span> "${textChunk}"`;
           
           document.getElementById('laneA-status-text').innerText = "Patient speaking...";
           document.getElementById('laneB-status-text').innerText = "Patient speaking...";
           document.getElementById('laneC-status-text').innerText = "Patient speaking...";
 
-          // Pulse patient orb
           const orb = document.getElementById('patient-agent-orb');
-          if (orb) orb.className = 'w-36 h-36 rounded-full bg-gradient-to-tr from-[#2EE6C5] via-[#0E8F82] to-[#2EE6C5]/70 flex items-center justify-center shadow-2xl shadow-[#2EE6C5]/40 orb-listening cursor-pointer';
+          if (orb) orb.className = 'w-40 h-40 rounded-full bg-gradient-to-tr from-[#0E8E8E] via-[#FFC857] to-[#F2C6A0] flex items-center justify-center shadow-2xl shadow-[#0E8E8E]/25 orb-breathing cursor-pointer';
 
         } else {
-          // Pause / Silence segment
           currentSilenceMs += intervalStep * demoSpeed;
           document.getElementById('active-transcript-display').innerHTML = 
-            `<span class="text-slate-400 font-bold">⏸️ Inhaling (${(currentSilenceMs/1000).toFixed(1)}s breath pause)</span>`;
+            `<span class="text-[#7A5E50] font-bold">⏸️ Inhaling (${(currentSilenceMs/1000).toFixed(1)}s breath pause)</span>`;
           
           document.getElementById('laneA-status-text').innerText = `Silence: ${currentSilenceMs}ms (Limit: 700ms)`;
           document.getElementById('laneB-status-text').innerText = `Silence: ${currentSilenceMs}ms (Limit: 2000ms)`;
 
-          // Lane A Check (700ms fixed)
+          // Lane A Check
           if (currentSilenceMs >= 700 && !currentEvent.isFinal && !currentEvent.aTriggered) {
             currentEvent.aTriggered = true;
             aCutoffs++;
             document.getElementById('laneA-cutoffs').innerText = aCutoffs;
             document.getElementById('laneA-cutoff-badge').classList.remove('hidden');
-            document.getElementById('lane-a-card').classList.add('cut-shake-anim');
-            setTimeout(() => document.getElementById('lane-a-card').classList.remove('cut-shake-anim'), 400);
+            document.getElementById('lane-a-card').classList.add('cut-shake');
+            setTimeout(() => document.getElementById('lane-a-card').classList.remove('cut-shake'), 400);
           }
 
-          // Lane B Check (2000ms fixed)
+          // Lane B Check
           if (currentSilenceMs >= 2000 && !currentEvent.isFinal && !currentEvent.bTriggered) {
             currentEvent.bTriggered = true;
             bCutoffs++;
             document.getElementById('laneB-cutoffs').innerText = bCutoffs;
             document.getElementById('laneB-cutoff-badge').classList.remove('hidden');
-            document.getElementById('lane-b-card').classList.add('cut-shake-anim');
-            setTimeout(() => document.getElementById('lane-b-card').classList.remove('cut-shake-anim'), 400);
+            document.getElementById('lane-b-card').classList.add('cut-shake');
+            setTimeout(() => document.getElementById('lane-b-card').classList.remove('cut-shake'), 400);
           }
 
-          // Dead air for Lane B on fluent speaker
           if (presetKey === 'fluent' && currentEvent.isFinal && currentSilenceMs > 600) {
             bDeadAir = (currentSilenceMs - 600) / 1000;
             document.getElementById('laneB-deadair').innerText = `${bDeadAir.toFixed(1)}s`;
             document.getElementById('laneB-deadair-badge').classList.remove('hidden');
           }
 
-          // Lane C Adaptive Engine Check
+          // Lane C Check
           const diag = engine.computeThreshold(partialTranscript, effortScore);
           document.getElementById('laneC-status-text').innerText = 
-            `Silence: ${currentSilenceMs}ms (Dhavni Wait Threshold: ${diag.finalWait}ms)`;
+            `Silence: ${currentSilenceMs}ms (Dhavni Threshold: ${diag.finalWait}ms)`;
           document.getElementById('laneC-live-thresh').innerText = `${diag.finalWait.toLocaleString()} ms`;
           updateDiagnosticPanel(diag.P90, diag.base, diag.syntaxBonus, diag.effortBonus, diag.finalWait);
 
@@ -1227,7 +1194,6 @@
           }
         }
 
-        // Transition to next event
         if (timeInEvent >= currentEvent.dur) {
           if (currentEvent.type === 'speech') {
             partialTranscript += " " + currentEvent.text;
@@ -1247,7 +1213,6 @@
         btn.classList.remove('opacity-75', 'cursor-not-allowed');
         document.getElementById('play-btn-text').innerText = "Play 15-Second Demo (1-Click)";
 
-        // Latencies
         document.getElementById('laneA-latency').innerText = "700 ms";
         document.getElementById('laneB-latency').innerText = "2,000 ms";
         document.getElementById('laneC-latency').innerText = "340 ms";
@@ -1256,9 +1221,8 @@
         document.getElementById('laneB-status-text').innerText = `Finished (${bCutoffs} False Cutoffs)`;
         document.getElementById('laneC-status-text').innerText = `Turn Completed Successfully (0 Cutoffs)`;
         document.getElementById('laneC-success-badge').classList.remove('hidden');
-        document.getElementById('lane-c-card').classList.add('threshold-bump');
+        document.getElementById('lane-c-card').classList.add('threshold-pulse');
 
-        // Advance state machine to Red Flag
         triggerRedFlagScenario();
         showToast("Three-lane benchmark complete: Dhavni achieved 0 cutoffs!");
       }
@@ -1273,17 +1237,17 @@
         `clamp(1.6×${p90}, 900, 3500) + ${syntax} + ${effort} = ${total.toLocaleString()} ms`;
     }
 
-    // --- Dialogue State Machine & Red Flag Triage ---
+    // --- State Machine & Triage ---
     function updateState(stepNum, name) {
       for (let i = 1; i <= 7; i++) {
         const el = document.getElementById('stepper-step-' + i);
         if (el) {
           if (i === stepNum) {
-            el.className = 'p-2 rounded-lg bg-[#2EE6C5]/20 border border-[#2EE6C5] text-[#2EE6C5] font-bold shadow-md';
+            el.className = 'p-2.5 rounded-2xl bg-[#0E8E8E] text-white font-black shadow-md';
           } else if (i < stepNum) {
-            el.className = 'p-2 rounded-lg bg-slate-900 border border-white/[0.08] text-slate-300';
+            el.className = 'p-2.5 rounded-2xl bg-white border border-[#E8B48A]/40 text-[#35307A] font-bold';
           } else {
-            el.className = 'p-2 rounded-lg bg-slate-900 border border-white/[0.04] text-slate-600';
+            el.className = 'p-2.5 rounded-2xl bg-white border border-[#E8B48A]/20 text-[#7A5E50]';
           }
         }
       }
@@ -1322,7 +1286,7 @@
       speakCurrentAgentLine();
     }
 
-    // --- Text-to-Speech Engine (Sarvam AI Bulbul + Zero-Key Browser Speech) ---
+    // --- Text-to-Speech Engine ---
     let currentAgentAudio = null;
     let sarvamVoiceAvailable = false;
 
@@ -1336,17 +1300,15 @@
             const dot = document.getElementById('voice-engine-dot');
             const label = document.getElementById('voice-engine-label');
             const tag = document.getElementById('agent-voice-tag');
-            if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
             if (label) label.innerText = 'Voice: Sarvam AI (Bulbul)';
             if (tag) {
               tag.innerText = '🎙️ Sarvam Bulbul TTS';
-              tag.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+              tag.className = 'text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
             }
           }
         }
-      } catch (e) {
-        // Zero-key mode
-      }
+      } catch (e) {}
     }
 
     async function playAgentSpeech(text, langCode) {
@@ -1358,36 +1320,28 @@
         window.speechSynthesis.cancel();
       }
 
-      // Animate agent orb
       const orb = document.getElementById('patient-agent-orb');
-      if (orb) orb.className = 'w-36 h-36 rounded-full bg-gradient-to-tr from-[#2EE6C5] via-[#0E8F82] to-[#2EE6C5]/70 flex items-center justify-center shadow-2xl shadow-[#2EE6C5]/40 orb-speaking cursor-pointer';
+      if (orb) orb.className = 'w-40 h-40 rounded-full bg-gradient-to-tr from-[#0E8E8E] via-[#FFC857] to-[#F2C6A0] flex items-center justify-center shadow-2xl shadow-[#0E8E8E]/35 orb-ripple cursor-pointer';
 
-      // Try Sarvam AI TTS if configured
       if (sarvamVoiceAvailable) {
         try {
           const resp = await fetch('/api/sarvam/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              text: text,
-              language: langCode,
-              speaker: 'meera'
-            })
+            body: JSON.stringify({ text, language: langCode, speaker: 'meera' })
           });
           if (resp.ok) {
             const data = await resp.json();
             if (data.success && data.audio_base64) {
               currentAgentAudio = new Audio("data:audio/wav;base64," + data.audio_base64);
               currentAgentAudio.onended = () => {
-                if (orb) orb.className = 'w-36 h-36 rounded-full bg-gradient-to-tr from-[#2EE6C5] via-[#0E8F82] to-[#2EE6C5]/70 flex items-center justify-center shadow-2xl shadow-[#2EE6C5]/40 orb-idle cursor-pointer';
+                if (orb) orb.className = 'w-40 h-40 rounded-full bg-gradient-to-tr from-[#0E8E8E] via-[#FFC857] to-[#F2C6A0] flex items-center justify-center shadow-2xl shadow-[#0E8E8E]/25 orb-breathing cursor-pointer';
               };
               currentAgentAudio.play().catch(e => fallbackBrowserSpeech(text, langCode));
               return;
             }
           }
-        } catch (err) {
-          // Fall back gracefully
-        }
+        } catch (err) {}
       }
 
       fallbackBrowserSpeech(text, langCode);
@@ -1401,7 +1355,7 @@
       utt.rate = 0.9;
       utt.onend = () => {
         const orb = document.getElementById('patient-agent-orb');
-        if (orb) orb.className = 'w-36 h-36 rounded-full bg-gradient-to-tr from-[#2EE6C5] via-[#0E8F82] to-[#2EE6C5]/70 flex items-center justify-center shadow-2xl shadow-[#2EE6C5]/40 orb-idle cursor-pointer';
+        if (orb) orb.className = 'w-40 h-40 rounded-full bg-gradient-to-tr from-[#0E8E8E] via-[#FFC857] to-[#F2C6A0] flex items-center justify-center shadow-2xl shadow-[#0E8E8E]/25 orb-breathing cursor-pointer';
       };
       window.speechSynthesis.speak(utt);
     }
@@ -1418,9 +1372,9 @@
       ['hi', 'te', 'en'].forEach(l => {
         const btn = document.getElementById('lang-' + l);
         if (l === lang) {
-          btn.className = 'px-2.5 py-1 rounded-md bg-white/[0.12] text-white font-bold transition';
+          btn.className = 'px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition';
         } else {
-          btn.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+          btn.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition';
         }
       });
 
@@ -1453,11 +1407,11 @@
       const dot = document.getElementById('speaker-dot');
       if (currentSpeaker === 'asha') {
         label.innerText = 'ASHA Worker';
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        dot.className = 'w-2 h-2 rounded-full bg-[#F4A62A]';
         showToast("ASHA speaker active: Fluent speech isolated from baseline");
       } else {
         label.innerText = 'Patient';
-        dot.className = 'w-2 h-2 rounded-full bg-[#2EE6C5]';
+        dot.className = 'w-2 h-2 rounded-full bg-[#0E8E8E]';
         showToast("Patient speaker active: Tracking breath pauses");
       }
     }
@@ -1469,13 +1423,13 @@
       const liveBanner = document.getElementById('live-mic-status');
 
       if (mode === 'live') {
-        liveBtn.className = 'px-2.5 py-1 rounded-md bg-white/[0.12] text-white font-bold transition flex items-center gap-1';
-        simBtn.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+        liveBtn.className = 'px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition flex items-center gap-1';
+        simBtn.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition';
         liveBanner.classList.remove('hidden');
-        showToast("Live mic mode active: Calibrating 2s noise floor");
+        showToast("Live mic active: Calibrating 2s noise floor");
       } else {
-        simBtn.className = 'px-2.5 py-1 rounded-md bg-white/[0.12] text-white font-bold transition';
-        liveBtn.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition flex items-center gap-1';
+        simBtn.className = 'px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition';
+        liveBtn.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition flex items-center gap-1';
         liveBanner.classList.add('hidden');
         showToast("Switched to simulated replay preset");
       }
@@ -1484,7 +1438,7 @@
     function onPresetChange() {
       const p = document.getElementById('preset-selector').value;
       const hero = PRESETS[p];
-      document.getElementById('hero-name').innerHTML = `${hero.name} <span class="text-sm font-normal text-slate-400 font-sans">(${p === 'kamla' ? 'PHC Rural Follow-up' : 'Fluent Clinic Query'})</span>`;
+      document.getElementById('hero-name').innerHTML = `${hero.name} <span class="text-sm font-medium text-[#7A5E50] font-sans">(${p === 'kamla' ? 'PHC Rural Follow-up' : 'Fluent Clinic Query'})</span>`;
       document.getElementById('hero-desc').innerText = hero.desc;
       showToast(`Preset loaded: ${hero.name}`);
     }
@@ -1492,7 +1446,7 @@
     function resetBaseline() {
       engine.reset();
       updateDiagnosticPanel(1100, 1760, 600, 400, 2760);
-      showToast("Learned speaker pause baseline reset to default");
+      showToast("Learned speaker baseline reset to default");
     }
 
     // --- SOAP & Clinician Actions ---
@@ -1513,7 +1467,7 @@ O (Objective — Speech Telemetry Only, No Clinical Vitals):
 - Acoustic Cough Bursts: 2 detected
 
 A (Assessment — Rule-Based Triage):
-Priority: URGENT. Keyword match on "seene mein dard" + dyspnea on exertion. Immediate human evaluation recommended.
+Priority: URGENT. Keyword match on "seene mein dard" + exertional dyspnea. Immediate human evaluation recommended.
 
 P (Plan):
 Clinician to complete.`;
@@ -1586,7 +1540,7 @@ Clinician to complete.`;
     });
 
     window.addEventListener('resize', () => {
-      drawWaveform(waveformProgress, false);
+      drawWaveform(0, false);
     });
   </script>
 </body>
