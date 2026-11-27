@@ -768,16 +768,32 @@
     </div>
 
     <!-- ==================== VIEW 2: PATIENT INTERFACE (KAMLA DEVI EXPERIENCE) ==================== -->
-    <div id="patient-view-container" class="hidden max-w-xl mx-auto py-10 px-4 space-y-8 text-center">
+    <div id="patient-view-container" class="hidden max-w-xl mx-auto py-8 px-4 space-y-7 text-center">
       
+      <!-- Patient-Facing Language Switcher (Prominent Segmented Pill) -->
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#7A5E50]">Language / भाषा चुनें:</span>
+        <div class="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white border border-[#E8B48A] shadow-md">
+          <button id="p-lang-hi" onclick="setLanguage('hi')" class="px-5 py-2 rounded-full bg-[#35307A] text-white font-black text-sm shadow-sm transition flex items-center gap-1.5">
+            <span>🇮🇳 हिन्दी (Hindi)</span>
+          </button>
+          <button id="p-lang-en" onclick="setLanguage('en')" class="px-5 py-2 rounded-full text-[#3A2418]/70 hover:text-[#35307A] font-bold text-sm transition flex items-center gap-1.5">
+            <span>🌐 English</span>
+          </button>
+          <button id="p-lang-te" onclick="setLanguage('te')" class="px-5 py-2 rounded-full text-[#3A2418]/70 hover:text-[#35307A] font-bold text-sm transition flex items-center gap-1.5">
+            <span>తెలుగు (Telugu)</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Greeting Pill -->
       <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-[#E8B48A] text-xs font-mono font-bold text-[#0E8E8E] shadow-sm">
         <span class="w-2.5 h-2.5 rounded-full bg-[#0E8E8E] animate-ping"></span>
-        <span>Dhavni is listening • ध्‍वनि सुन रही है</span>
+        <span id="patient-greeting-text">Dhavni is listening • ध्‍वनि सुन रही है</span>
       </div>
 
       <!-- WARM BREATHING ORB (Concentric Circles in Peacock & Marigold) -->
-      <div class="py-6 flex items-center justify-center">
+      <div class="py-4 flex items-center justify-center">
         <div id="patient-agent-orb" class="w-40 h-40 rounded-full bg-gradient-to-tr from-[#0E8E8E] via-[#FFC857] to-[#F2C6A0] flex items-center justify-center shadow-2xl shadow-[#0E8E8E]/25 orb-breathing cursor-pointer" onclick="speakCurrentAgentLine()">
           <div class="w-28 h-28 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[#35307A] shadow-inner">
             <svg class="w-12 h-12 fill-current text-[#0E8E8E]" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
@@ -793,6 +809,14 @@
         <p id="patient-view-question" class="text-xl sm:text-2xl font-bold text-[#0E8E8E] pt-1">
           "चलते समय साँस फूलती है क्या?"
         </p>
+
+        <!-- 1-Click Quick Toggle between English & Hindi -->
+        <div class="pt-2 flex justify-center">
+          <button onclick="toggleHindiEnglish()" class="px-5 py-2 rounded-full bg-white border border-[#E8B48A] text-[#35307A] hover:bg-[#FFE0C8]/50 text-xs font-bold shadow-sm flex items-center gap-2 transition active:scale-95">
+            <svg class="w-4 h-4 text-[#0E8E8E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+            <span id="quick-toggle-text">Switch to English (अंग्रेजी में बदलें)</span>
+          </button>
+        </div>
       </div>
 
       <!-- Huge 72px Tactile Touch Targets -->
@@ -1369,14 +1393,50 @@
     // --- Language & Mode Controls ---
     function setLanguage(lang) {
       currentLanguage = lang;
+      
+      // Update header buttons
       ['hi', 'te', 'en'].forEach(l => {
         const btn = document.getElementById('lang-' + l);
-        if (l === lang) {
-          btn.className = 'px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition';
-        } else {
-          btn.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition';
+        if (btn) {
+          if (l === lang) {
+            btn.className = 'px-3 py-1 rounded-full bg-[#FFE0C8] text-[#35307A] font-bold transition';
+          } else {
+            btn.className = 'px-3 py-1 rounded-full text-[#3A2418]/70 hover:text-[#35307A] transition';
+          }
+        }
+
+        // Update patient view buttons
+        const pBtn = document.getElementById('p-lang-' + l);
+        if (pBtn) {
+          if (l === lang) {
+            pBtn.className = 'px-5 py-2 rounded-full bg-[#35307A] text-white font-black text-sm shadow-sm transition flex items-center gap-1.5';
+          } else {
+            pBtn.className = 'px-5 py-2 rounded-full text-[#3A2418]/70 hover:text-[#35307A] font-bold text-sm transition flex items-center gap-1.5';
+          }
         }
       });
+
+      // Quick toggle button text update
+      const quickToggle = document.getElementById('quick-toggle-text');
+      if (quickToggle) {
+        if (lang === 'hi') {
+          quickToggle.innerText = 'Switch to English (अंग्रेजी में बदलें)';
+        } else {
+          quickToggle.innerText = 'Switch to हिन्दी (हिंदी में बदलें)';
+        }
+      }
+
+      // Greeting pill text
+      const greetingText = document.getElementById('patient-greeting-text');
+      if (greetingText) {
+        if (lang === 'te') {
+          greetingText.innerText = 'Dhavni is listening • ధ్వని వింటుంది';
+        } else if (lang === 'hi') {
+          greetingText.innerText = 'Dhavni is listening • ध्‍वनि सुन रही है';
+        } else {
+          greetingText.innerText = 'Dhavni is listening • Speak at your own pace';
+        }
+      }
 
       if (lang === 'te') {
         document.getElementById('btn-yes-label').innerText = 'అవును (Yes)';
@@ -1395,10 +1455,19 @@
         document.getElementById('btn-no-label').innerText = 'No';
         document.getElementById('patient-btn-yes').innerText = 'Yes';
         document.getElementById('patient-btn-no').innerText = 'No';
+        document.getElementById('soap-s-native').innerText = '"Chest tightness and breathlessness for three days, worsens upon walking."';
       }
 
       triggerRedFlagScenario();
       showToast(`Language switched to ${lang.toUpperCase()}`);
+    }
+
+    function toggleHindiEnglish() {
+      if (currentLanguage === 'hi') {
+        setLanguage('en');
+      } else {
+        setLanguage('hi');
+      }
     }
 
     function toggleSpeaker() {
