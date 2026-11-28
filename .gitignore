@@ -10,4 +10,5 @@ scratch/
 .pytest_cache/
 .DS_Store
 node_modules/
-media/raw_video/
+media/
+brain/
