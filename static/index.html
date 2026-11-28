@@ -747,12 +747,12 @@
           <!-- P: Plan -->
           <div class="p-4 bg-white rounded-2xl border border-[#E8B48A]/40 space-y-1.5 shadow-xs">
             <strong class="text-[#7A5E50] font-mono font-bold text-xs uppercase tracking-wider block">P — Plan (Clinician to complete)</strong>
-            <textarea placeholder="Clinician note: e.g. Immediate 12-lead ECG, blood pressure check, emergency physician consult..." class="w-full bg-[#FFF6EC]/50 border border-[#E8B48A]/60 rounded-xl p-2.5 text-xs text-[#3A2418] outline-none focus:ring-2 focus:ring-[#0E8E8E] h-16"></textarea>
+            <textarea id="soap-plan-input" placeholder="Clinician note: e.g. Immediate 12-lead ECG, blood pressure check, emergency physician consult..." class="w-full bg-[#FFF6EC]/50 border border-[#E8B48A]/60 rounded-xl p-2.5 text-xs text-[#3A2418] outline-none focus:ring-2 focus:ring-[#0E8E8E] h-16"></textarea>
           </div>
         </div>
 
         <!-- Readback Verification -->
-        <div class="p-3.5 bg-[#FFF6EC] rounded-2xl border border-[#E8B48A]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="readback-verify-box" class="p-3.5 bg-[#FFF6EC] rounded-2xl border border-[#E8B48A]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="text-[#3A2418] font-bold">Patient Readback Verification:</span>
           <div class="flex items-center gap-2">
             <button onclick="patientCorrectionConfirm()" class="px-4 py-1.5 rounded-full bg-[#0E8E8E] text-white font-bold hover:bg-[#0E8E8E]/90 shadow-xs transition">
@@ -870,6 +870,7 @@
     let demoSpeed = 1.0; // 1.0 or 0.5 (slow-mo)
     let isRunning = false;
     let timerInterval = null;
+    let binaryStage = 'exertion_question'; // 'exertion_question' | 'summary_confirmation' | 'submitted'
 
     // Presets
     const PRESETS = {
@@ -1280,6 +1281,7 @@
     }
 
     function triggerRedFlagScenario() {
+      binaryStage = 'exertion_question';
       updateState(5, 'RED FLAG');
       document.getElementById('red-flag-banner').classList.remove('hidden');
       
@@ -1307,6 +1309,7 @@
         document.getElementById('patient-view-question').innerText = qEn;
       }
 
+      updateBinaryButtonLabels();
       speakCurrentAgentLine();
     }
 
@@ -1439,26 +1442,21 @@
       }
 
       if (lang === 'te') {
-        document.getElementById('btn-yes-label').innerText = 'అవును (Yes)';
-        document.getElementById('btn-no-label').innerText = 'కాదు (No)';
-        document.getElementById('patient-btn-yes').innerText = 'అవును (Yes)';
-        document.getElementById('patient-btn-no').innerText = 'కాదు (No)';
         document.getElementById('soap-s-native').innerText = '"మూడు రోజుల నుంచి గుండె నొప్పి, ఆయాసం వస్తుంది."';
       } else if (lang === 'hi') {
-        document.getElementById('btn-yes-label').innerText = 'हाँ (Yes)';
-        document.getElementById('btn-no-label').innerText = 'नहीं (No)';
-        document.getElementById('patient-btn-yes').innerText = 'हाँ (Yes)';
-        document.getElementById('patient-btn-no').innerText = 'नहीं (No)';
         document.getElementById('soap-s-native').innerText = '"तीन दिन से सीने में दर्द और साँस फूलती है चलने पर।"';
       } else {
-        document.getElementById('btn-yes-label').innerText = 'Yes';
-        document.getElementById('btn-no-label').innerText = 'No';
-        document.getElementById('patient-btn-yes').innerText = 'Yes';
-        document.getElementById('patient-btn-no').innerText = 'No';
         document.getElementById('soap-s-native').innerText = '"Chest tightness and breathlessness for three days, worsens upon walking."';
       }
 
-      triggerRedFlagScenario();
+      if (binaryStage === 'exertion_question') {
+        triggerRedFlagScenario();
+      } else if (binaryStage === 'summary_confirmation') {
+        readbackSummaryToPatient();
+      } else {
+        updateBinaryButtonLabels();
+      }
+
       showToast(`Language switched to ${lang.toUpperCase()}`);
     }
 
@@ -1576,29 +1574,264 @@ Clinician to complete.`;
       showToast("Downloaded FHIR ClinicalImpression JSON");
     }
 
+    function updateBinaryButtonLabels() {
+      const yesLabel = document.getElementById('btn-yes-label');
+      const noLabel = document.getElementById('btn-no-label');
+      const pYesLabel = document.getElementById('patient-btn-yes');
+      const pNoLabel = document.getElementById('patient-btn-no');
+
+      if (binaryStage === 'exertion_question') {
+        if (currentLanguage === 'hi') {
+          if (yesLabel) yesLabel.innerText = 'हाँ (Yes)';
+          if (noLabel) noLabel.innerText = 'नहीं (No)';
+          if (pYesLabel) pYesLabel.innerText = 'हाँ (Yes)';
+          if (pNoLabel) pNoLabel.innerText = 'नहीं (No)';
+        } else if (currentLanguage === 'te') {
+          if (yesLabel) yesLabel.innerText = 'అవును (Yes)';
+          if (noLabel) noLabel.innerText = 'కాదు (No)';
+          if (pYesLabel) pYesLabel.innerText = 'అవును (Yes)';
+          if (pNoLabel) pNoLabel.innerText = 'కాదు (No)';
+        } else {
+          if (yesLabel) yesLabel.innerText = 'Yes';
+          if (noLabel) noLabel.innerText = 'No';
+          if (pYesLabel) pYesLabel.innerText = 'Yes';
+          if (pNoLabel) pNoLabel.innerText = 'No';
+        }
+      } else if (binaryStage === 'summary_confirmation') {
+        if (currentLanguage === 'hi') {
+          if (yesLabel) yesLabel.innerText = 'हाँ, सब सही है (Yes, confirm)';
+          if (noLabel) noLabel.innerText = 'नहीं, कुछ सुधारें (No, edit)';
+          if (pYesLabel) pYesLabel.innerText = 'हाँ, सब सही है (Yes, confirm)';
+          if (pNoLabel) pNoLabel.innerText = 'नहीं, कुछ सुधारें (No, edit)';
+        } else if (currentLanguage === 'te') {
+          if (yesLabel) yesLabel.innerText = 'అవును, సరైనది (Yes)';
+          if (noLabel) noLabel.innerText = 'కాదు, మార్చండి (Edit)';
+          if (pYesLabel) pYesLabel.innerText = 'అవును, సరైనది (Yes)';
+          if (pNoLabel) pNoLabel.innerText = 'కాదు, మార్చండి (Edit)';
+        } else {
+          if (yesLabel) yesLabel.innerText = 'Yes, confirm summary';
+          if (noLabel) noLabel.innerText = 'No, make correction';
+          if (pYesLabel) pYesLabel.innerText = 'Yes, confirm summary';
+          if (pNoLabel) pNoLabel.innerText = 'No, make correction';
+        }
+      } else if (binaryStage === 'submitted') {
+        if (currentLanguage === 'hi') {
+          if (yesLabel) yesLabel.innerText = '✓ डॉक्टर को भेजा गया';
+          if (noLabel) noLabel.innerText = '↺ नया सत्र (Reset)';
+          if (pYesLabel) pYesLabel.innerText = '✓ डॉक्टर को भेजा गया';
+          if (pNoLabel) pNoLabel.innerText = '↺ नया सत्र (Reset)';
+        } else if (currentLanguage === 'te') {
+          if (yesLabel) yesLabel.innerText = '✓ డాక్టర్ గారికి పంపబడింది';
+          if (noLabel) noLabel.innerText = '↺ కొత్తగా ప్రారంభించండి';
+          if (pYesLabel) pYesLabel.innerText = '✓ డాక్టర్ గారికి పంపబడింది';
+          if (pNoLabel) pNoLabel.innerText = '↺ కొత్తగా ప్రారంభించండి';
+        } else {
+          if (yesLabel) yesLabel.innerText = '✓ Sent to Doctor';
+          if (noLabel) noLabel.innerText = '↺ Start New Session';
+          if (pYesLabel) pYesLabel.innerText = '✓ Sent to Doctor';
+          if (pNoLabel) pNoLabel.innerText = '↺ Start New Session';
+        }
+      }
+    }
+
     function readbackSummaryToPatient() {
-      updateState(7, 'READBACK');
-      const text = (currentLanguage === 'te')
-        ? "మీరు చెప్పిన సమాచారం: మూడు రోజుల నుంచి ఛాతీ నొప్పి మరియు ఆయాసం. ఇది సరైనదేనా?"
-        : "आपकी जानकारी: तीन दिन से सीने में दर्द और चलने पर साँस फूलना। क्या यह सही है?";
-      playAgentSpeech(text, (currentLanguage === 'te') ? 'te-IN' : 'hi-IN');
+      binaryStage = 'summary_confirmation';
+      updateState(6, 'SUMMARY');
+      
+      let spoken = "";
+      let question = "";
+      if (currentLanguage === 'hi') {
+        spoken = "आपकी जानकारी: तीन दिन से सीने में दर्द और चलने पर साँस फूलना।";
+        question = "क्या यह जानकारी सही है? डॉक्टर साहब को भेजने से पहले पुष्टि कर दीजिए।";
+      } else if (currentLanguage === 'te') {
+        spoken = "మీరు చెప్పిన సమాచారం: మూడు రోజుల నుంచి ఛాతీ నొప్పి మరియు ఆయాసం.";
+        question = "ఈ వివరాలు సరైనవేనా? డాక్టర్ గారికి పంపే ముందు ధృవీకరించండి.";
+      } else {
+        spoken = "Summary: Chest tightness and breathlessness for three days, worsening upon walking.";
+        question = "Is this intake summary accurate before I send it to your doctor?";
+      }
+
+      document.getElementById('agent-spoken-text').innerText = spoken;
+      document.getElementById('agent-question-text').innerText = question;
+      document.getElementById('patient-view-spoken').innerText = spoken;
+      document.getElementById('patient-view-question').innerText = question;
+
+      updateBinaryButtonLabels();
+      speakCurrentAgentLine();
       showToast("Reading back intake summary to patient");
     }
 
     function patientCorrectionConfirm() {
-      showToast("Patient confirmed summary. Transmitted to physician queue.");
+      if (binaryStage === 'submitted') {
+        showToast("Intake already confirmed and submitted to emergency queue.");
+        return;
+      }
+      recordBinaryAnswer('yes');
     }
 
     function patientCorrectionWrong() {
-      const correction = prompt("Patient indicated correction. What needs to be updated?", "Pain started 2 days ago, not 3");
+      const promptMsg = (currentLanguage === 'hi') ? "मरीज़ द्वारा संशोधन दर्ज करें:" :
+        (currentLanguage === 'te') ? "రోగి సవరణ నమోదు చేయండి:" :
+        "Enter patient correction:";
+      const defaultMsg = (currentLanguage === 'hi') ? "दर्द 2 दिन पहले शुरू हुआ, 3 दिन पहले नहीं" :
+        "Pain started 2 days ago, not 3 days";
+
+      const correction = prompt(promptMsg, defaultMsg);
       if (correction) {
         document.getElementById('soap-s-native').innerText = `"${correction}" (Corrected by patient)`;
+        document.getElementById('soap-s-en').innerText = `Translation: "${correction}" (Corrected by patient)`;
+
+        let spoken = "";
+        let question = "";
+        if (currentLanguage === 'hi') {
+          spoken = "धन्यवाद, मैंने सुधार दर्ज कर लिया है: " + correction;
+          question = "क्या अब सब ठीक है? पुष्टि के लिए हाँ दबाएँ।";
+        } else if (currentLanguage === 'te') {
+          spoken = "ధన్యవాదాలు, మీ సవరణ నమోదు చేయబడింది: " + correction;
+          question = "ఇప్పుడు అంతా సరైనదేనా? నిర్ధారించడానికి అవును నొక్కండి.";
+        } else {
+          spoken = "Thank you, I updated your symptoms: " + correction;
+          question = "Is everything accurate now? Tap Yes to confirm.";
+        }
+
+        document.getElementById('agent-spoken-text').innerText = spoken;
+        document.getElementById('agent-question-text').innerText = question;
+        document.getElementById('patient-view-spoken').innerText = spoken;
+        document.getElementById('patient-view-question').innerText = question;
+
+        speakCurrentAgentLine();
         showToast("Intake note updated via patient voice correction");
       }
     }
 
     function recordBinaryAnswer(ans) {
-      showToast(`Recorded response: ${ans.toUpperCase()}. Advancing dialog state.`);
+      if (binaryStage === 'submitted') {
+        if (ans === 'no') {
+          triggerRedFlagScenario();
+          const readbackBox = document.getElementById('readback-verify-box');
+          if (readbackBox) {
+            readbackBox.className = 'p-3.5 bg-[#FFF6EC] rounded-2xl border border-[#E8B48A]/40 flex flex-wrap items-center justify-between gap-2 text-xs';
+            readbackBox.innerHTML = `
+              <span class="text-[#3A2418] font-bold">Patient Readback Verification:</span>
+              <div class="flex items-center gap-2">
+                <button onclick="patientCorrectionConfirm()" class="px-4 py-1.5 rounded-full bg-[#0E8E8E] text-white font-bold hover:bg-[#0E8E8E]/90 shadow-xs transition">
+                  ✓ "Correct / सब ठीक है"
+                </button>
+                <button onclick="patientCorrectionWrong()" class="px-4 py-1.5 rounded-full bg-white border border-[#E8B48A] text-[#35307A] font-bold hover:bg-[#FFE0C8]/40 shadow-xs transition">
+                  ✎ "That's wrong / कुछ गलत है"
+                </button>
+              </div>
+            `;
+          }
+          showToast("Starting new intake session");
+        } else {
+          showToast("Intake already transmitted to Priority OPD Queue (Token #A-42)");
+        }
+        return;
+      }
+
+      if (binaryStage === 'summary_confirmation') {
+        if (ans === 'yes') {
+          binaryStage = 'submitted';
+          updateState(7, 'READBACK');
+
+          let spoken = "";
+          let question = "";
+
+          if (currentLanguage === 'hi') {
+            spoken = "बहुत अच्छा कमला जी। आपकी पूरी जानकारी डॉक्टर साहब को भेज दी गई है।";
+            question = "✅ आपातकालीन टोकन #A-42 तैयार है। डॉक्टर साहब कुछ ही मिनटों में आपसे मिलेंगे।";
+          } else if (currentLanguage === 'te') {
+            spoken = "చాలా మంచిది. మీ సమాచారం డాక్టర్ గారికి పంపబడింది.";
+            question = "✅ అత్యవసర టోకెన్ #A-42 సిద్ధంగా ఉంది. డాక్టర్ గారు త్వరలోనే మిమ్మల్ని చూస్తారు.";
+          } else {
+            spoken = "Thank you. Your clinical intake has been submitted directly to the physician queue.";
+            question = "✅ Emergency Token: #A-42 (Priority: URGENT). The doctor will see you in 2 minutes.";
+          }
+
+          document.getElementById('agent-spoken-text').innerText = spoken;
+          document.getElementById('agent-question-text').innerText = question;
+          document.getElementById('patient-view-spoken').innerText = spoken;
+          document.getElementById('patient-view-question').innerText = question;
+
+          updateBinaryButtonLabels();
+          speakCurrentAgentLine();
+
+          const planBox = document.getElementById('soap-plan-input');
+          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          if (planBox) {
+            planBox.value = `[AUTO-TRANSMITTED ${timeStr}] Patient verified summary via voice readback. Triage priority: URGENT ("seene mein dard"). Assigned Priority Queue Token #A-42. Immediate 12-lead ECG and physician review dispatched.`;
+          }
+          const readbackBox = document.getElementById('readback-verify-box');
+          if (readbackBox) {
+            readbackBox.className = 'p-3.5 bg-emerald-50 rounded-2xl border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-2 text-xs';
+            readbackBox.innerHTML = `
+              <div class="flex items-center gap-2 text-emerald-800 font-bold">
+                <span class="text-base">✅</span>
+                <span>Patient Confirmed &amp; Transmitted to Emergency OPD Queue</span>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-emerald-600 text-white font-mono font-black text-xs shadow-xs">TOKEN #A-42</span>
+            `;
+          }
+
+          showToast("✓ Clinical intake verified and dispatched to emergency queue!");
+        } else {
+          patientCorrectionWrong();
+        }
+        return;
+      }
+
+      // If in 'exertion_question':
+      binaryStage = 'summary_confirmation';
+      updateState(6, 'SUMMARY');
+
+      let spoken = "";
+      let question = "";
+
+      if (ans === 'yes') {
+        if (currentLanguage === 'hi') {
+          document.getElementById('soap-s-native').innerText = '"तीन दिन से सीने में दर्द और चलने पर साँस फूलती है। (मरीज़ द्वारा पुष्टि: हाँ, चलने पर बढ़ती है)"';
+          document.getElementById('soap-s-en').innerText = 'Translation: "Chest tightness and breathlessness for 3 days; exertional dyspnea confirmed by patient."';
+          spoken = "समझ गई। मैंने दर्ज कर लिया है कि चलने पर साँस फूलती है।";
+          question = "क्या यह सारांश सही है? डॉक्टर साहब को भेजने से पहले पुष्टि कर दीजिए।";
+        } else if (currentLanguage === 'te') {
+          document.getElementById('soap-s-native').innerText = '"మూడు రోజుల నుంచి గుండె నొప్పి, నడిస్తే ఆయాసం వస్తుంది. (రోగి నిర్ధారణ: అవును, నడిస్తే పెరుగుతుంది)"';
+          document.getElementById('soap-s-en').innerText = 'Translation: "Chest tightness and dyspnea for 3 days; exertional dyspnea confirmed by patient."';
+          spoken = "అర్థమైంది. నడిస్తే ఆయాసం ఎక్కువవుతుందని నమోదు చేసుకున్నాను.";
+          question = "ఈ సారాంశం సరైనదేనా? డాక్టర్ గారికి పంపే ముందు ధృవీకరించండి.";
+        } else {
+          document.getElementById('soap-s-native').innerText = '"Chest tightness and breathlessness for three days, worsens upon walking. (Confirmed: Yes)"';
+          document.getElementById('soap-s-en').innerText = 'Translation: "Chest tightness and dyspnea for 3 days; exertional dyspnea confirmed by patient."';
+          spoken = "Understood. I have recorded that breathlessness worsens with walking.";
+          question = "Is this intake summary accurate before I send it to your doctor?";
+        }
+      } else {
+        if (currentLanguage === 'hi') {
+          document.getElementById('soap-s-native').innerText = '"तीन दिन से सीने में दर्द है, लेकिन चलने पर अधिक नहीं फूलती। (मरीज़: नहीं)"';
+          document.getElementById('soap-s-en').innerText = 'Translation: "Chest tightness for 3 days; patient notes symptoms do not significantly worsen upon walking."';
+          spoken = "ठीक है, मैंने दर्ज कर लिया है कि चलने से तकलीफ़ नहीं बढ़ती।";
+          question = "क्या यह सारांश सही है? डॉक्टर साहब को भेजने से पहले पुष्टि कर दीजिए।";
+        } else if (currentLanguage === 'te') {
+          document.getElementById('soap-s-native').innerText = '"మూడు రోజుల నుంచి గుండె నొప్పి ఉంది, కానీ నడిస్తే ఆయాసం పెరగదు. (రోగి: కాదు)"';
+          document.getElementById('soap-s-en').innerText = 'Translation: "Chest tightness for 3 days; patient notes symptoms do not significantly worsen upon walking."';
+          spoken = "సరే, నడిస్తే తీవ్రం కావడం లేదని నమోదు చేసుకున్నాను.";
+          question = "ఈ సారాంశం సరైనదేనా? డాక్టర్ గారికి పంపే ముందు ధృవీకరించండి.";
+        } else {
+          document.getElementById('soap-s-native').innerText = '"Chest tightness for three days; breathlessness does not worsen with walking. (Confirmed: No)"';
+          document.getElementById('soap-s-en').innerText = 'Translation: "Chest tightness for 3 days; patient notes symptoms do not significantly worsen upon walking."';
+          spoken = "Understood. Noted that breathlessness does not worsen with walking.";
+          question = "Is this intake summary accurate before I send it to your doctor?";
+        }
+      }
+
+      document.getElementById('agent-spoken-text').innerText = spoken;
+      document.getElementById('agent-question-text').innerText = question;
+      document.getElementById('patient-view-spoken').innerText = spoken;
+      document.getElementById('patient-view-question').innerText = question;
+
+      updateBinaryButtonLabels();
+      speakCurrentAgentLine();
+      showToast(`Recorded: ${ans.toUpperCase()}. Reading back clinical summary.`);
     }
 
     // --- Window Initialization ---

@@ -6,6 +6,10 @@ services:
     container_name: dhavni-app
     ports:
       - "${PORT:-8000}:8000"
+    volumes:
+      - ./index.html:/app/index.html
+      - ./static:/app/static
+      - ./app:/app/app
     environment:
       - ENVIRONMENT=production
       - ZERO_KEYS_MODE=true
