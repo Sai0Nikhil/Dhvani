@@ -1,5 +1,5 @@
 """
-Dhavni Clinical Triage & SOAP Generator
+Dhvani Clinical Triage & SOAP Generator
 ---------------------------------------
 Deterministic, rule-based clinical keyword triage and FHIR-aligned
 SOAP note generation for Indian OPD/PHC consultations.
@@ -145,7 +145,7 @@ class ClinicalTriageEngine:
                 for f in triage["matched_flags"]
             ],
             "telemetryObservation": objective,
-            "disclaimer": "Supportive speech-effort trends only; Dhavni never diagnoses."
+            "disclaimer": "Supportive speech-effort trends only; Dhvani never diagnoses."
         }
 
         return {

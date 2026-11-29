@@ -1,5 +1,5 @@
 """
-Dhavni Adaptive Endpointing Engine
+Dhvani Adaptive Endpointing Engine
 ----------------------------------
 Implements dynamic conversational turn-taking tailored for dyspneic,
 elderly, and chronically ill patients in Indian primary healthcare.
@@ -18,7 +18,7 @@ from typing import List, Dict, Any, Optional
 import math
 
 
-class DhavniEndpointingEngine:
+class DhvaniEndpointingEngine:
     def __init__(self, default_wait_ms: int = 1500, min_wait_ms: int = 900, max_wait_ms: int = 3500):
         self.default_wait_ms = default_wait_ms
         self.min_wait_ms = min_wait_ms
@@ -140,3 +140,6 @@ class DhavniEndpointingEngine:
         self.pauses.clear()
         self.cutoff_count = 0
         self.p90_ms = 1100.0
+
+# Backwards-compatibility alias
+DhavniEndpointingEngine = DhvaniEndpointingEngine

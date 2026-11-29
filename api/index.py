@@ -1,9 +1,9 @@
 """
-Dhavni Vercel Serverless Function Entrypoint
+Dhvani Vercel Serverless Function Entrypoint
 --------------------------------------------
 Routes incoming serverless HTTP requests to the FastAPI application.
 When deployed on Vercel, environment variables such as SARVAM_API_KEY
-are automatically detected and utilized by Dhavni.
+are automatically detected and utilized by Dhvani.
 """
 
 import sys

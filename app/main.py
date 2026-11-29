@@ -1,5 +1,5 @@
 """
-Dhavni FastAPI Application Server
+Dhvani FastAPI Application Server
 ---------------------------------
 Serves the interactive single-page web prototype and provides REST APIs
 for adaptive turn-taking calculation, Speech-Effort telemetry, and clinical SOAP generation.
@@ -17,20 +17,20 @@ from typing import List, Dict, Any, Optional
 import os
 import pathlib
 
-from app.endpointing import DhavniEndpointingEngine
+from app.endpointing import DhvaniEndpointingEngine
 from app.telemetry import SpeechEffortAnalyzer
 from app.triage import ClinicalTriageEngine
 from app.sarvam_client import SarvamVoiceClient
 
 # Application definition
 app = FastAPI(
-    title="Dhavni API",
+    title="Dhvani API",
     description="Adaptive Breath-Aware Turn-Taking & Clinical Speech-Effort Engine for Indian Healthcare",
     version="1.0.0"
 )
 
 # Shared Core Engines
-endpointing_engine = DhavniEndpointingEngine()
+endpointing_engine = DhvaniEndpointingEngine()
 telemetry_analyzer = SpeechEffortAnalyzer()
 triage_engine = ClinicalTriageEngine()
 sarvam_client = SarvamVoiceClient()
@@ -78,7 +78,7 @@ def health_check() -> Dict[str, Any]:
     """Health check ensuring zero-key standalone functionality."""
     return {
         "status": "online",
-        "service": "Dhavni Voice Agent",
+        "service": "Dhvani Voice Agent",
         "team": "Team Dhvani",
         "version": "1.0.0",
         "zero_keys_required": True,

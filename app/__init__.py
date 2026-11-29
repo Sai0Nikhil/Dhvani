@@ -1,5 +1,5 @@
 """
-Dhavni: The Voice Agent That Waits For You
+Dhvani: The Voice Agent That Waits For You
 Core package initialization.
 """
 

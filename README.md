@@ -1,4 +1,4 @@
-# Dhavni (ध्वनि / ధ్వని)
+# Dhvani (ध्वनि / ధ్వని)
 > **The Voice Agent That Waits For You**  
 > *Adaptive Turn-Taking, Speech-Effort Telemetry, and Clinical Triage for Breathless & Elderly Patients in Indian Healthcare.*
 
@@ -16,7 +16,7 @@
 | :--- | :--- | :--- |
 | **1. Public GitHub Repo** | [GitHub Repository](https://github.com/vukkasainikhil/dhavni) | Full production-ready source code, unit tests, Dockerfile, and docs. |
 | **2. YouTube Demo Video ($\le$ 3 min)** | [Video Script & Cues](./docs/DEMO_VIDEO_SCRIPT.md) | Structured 2m 50s walkthrough of the 3-lane benchmark, reassurance audio, and SOAP card. |
-| **3. Pitch Deck PDF ($\le$ 10 MB)** | [**Download Dhavni Pitch Deck (PDF)**](./Dhavni_Pitch_Deck.pdf) | 4-slide executive presentation covering Problem/Solution, Users, Safety, and Launch. (611 KB) |
+| **3. Pitch Deck PDF ($\le$ 10 MB)** | [**Download Dhvani Pitch Deck (PDF)**](./Dhvani_Pitch_Deck.pdf) | 4-slide executive presentation covering Problem/Solution, Users, Safety, and Launch. (611 KB) |
 | **4. Live Interactive Link** | Vercel Deployment Ready (`vercel.json`, `api/index.py`) | Production web app with optional Sarvam AI Indic Voice integration. |
 
 ---
@@ -24,10 +24,10 @@
 ## 📌 Executive Summary
 Standard voice interfaces determine when a speaker has finished speaking by waiting out a fixed silence window (typically ~700 ms). For elderly, dyspneic, and chronically ill patients in India (COPD, asthma, tuberculosis, heart failure, and post-stroke speech slowdown), taking a 2-second breath pause mid-sentence causes the system to prematurely cut them off, mishear their complaint, or demand exhausting repetition. Increasing the timer to a fixed 2,000 ms still cuts off 3-second breath pauses while introducing painful dead air for fluent speech.
 
-**Dhavni** solves this trade-off through:
+**Dhvani** solves this trade-off through:
 1. **Live Adaptive Endpointing:** Estimates each speaker's personal 90th percentile pause duration ($P_{90}$) live on streaming audio, dynamically adjusting its wait threshold between 900 ms and 3,500 ms.
 2. **Speech-Effort Telemetry:** Measures continuous acoustic parameters (speaking rate, pause-to-speech ratio, breath-group duration, acoustic peak bursts) to produce a 0–100 **Speech-Effort Index** relative to the patient's own baseline.
-3. **Adaptive Dialogue Repair:** When respiratory effort rises, Dhavni speaks calm reassurances in Hindi (*"Ghabraiye mat, main sun rahi hoon"*) or Telugu (*"Tondara ledu, nenu vintunnanu"*), shortens subsequent questions, and switches to effortless binary yes/no touch/voice options.
+3. **Adaptive Dialogue Repair:** When respiratory effort rises, Dhvani speaks calm reassurances in Hindi (*"Ghabraiye mat, main sun rahi hoon"*) or Telugu (*"Tondara ledu, nenu vintunnanu"*), shortens subsequent questions, and switches to effortless binary yes/no touch/voice options.
 4. **Structured Clinician Note (SOAP):** Delivers a pre-screened English summary with objective speech trends and urgent cardiac/respiratory red-flag alerts directly to consulting OPD doctors before the patient enters the room.
 
 ---
@@ -39,7 +39,7 @@ flowchart TD
     AudioIn["Audio Stream (Live Mic / Replay Timeline)"] --> PreProc["Noise Floor Calibration (2s Ambient Baseline)"]
     PreProc --> VAD["Voiced-Region & Pause Interval Tracker"]
     
-    subgraph CoreEngine ["Dhavni Adaptive Core Engine"]
+    subgraph CoreEngine ["Dhvani Adaptive Core Engine"]
         VAD --> P90["P90 Pause Distribution Estimator"]
         P90 --> Syntax["Mid-Clause Syntax Heuristic (+600ms)"]
         Syntax --> EffortAdjust["Speech-Effort Adjustment (+400ms)"]
@@ -74,13 +74,13 @@ flowchart TD
 ### Zero-Keys Guarantee
 > [!IMPORTANT]
 > **No secret keys or cloud accounts are required to run this project.**  
-> Dhavni starts and executes its full interactive 3-lane benchmark, speech-effort analysis, and SOAP generation out-of-the-box.
+> Dhvani starts and executes its full interactive 3-lane benchmark, speech-effort analysis, and SOAP generation out-of-the-box.
 
 ### Run with Docker Compose:
 ```bash
 # Clone the repository
-git clone https://github.com/vukkasainikhil/dhavni.git
-cd dhavni
+git clone https://github.com/vukkasainikhil/dhvani.git
+cd dhvani
 
 # Start the application container
 docker compose up --build
@@ -98,15 +98,15 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 Open **[http://localhost:8000](http://localhost:8000)** or directly open `index.html` in any modern web browser.
 
 ### Deploy to Vercel (With Optional Sarvam AI Key):
-Dhavni is configured for instant one-click deployment on Vercel:
+Dhvani is configured for instant one-click deployment on Vercel:
 1. Import this repository in [Vercel](https://vercel.com).
 2. (Optional) In **Project Settings $\rightarrow$ Environment Variables**, add:
    ```env
    SARVAM_API_KEY=your_sarvam_api_key_here
    ```
 3. Deploy!
-   - When `SARVAM_API_KEY` is present, Dhavni automatically activates **Sarvam Bulbul** for authentic Indic voice synthesis and **Sarvam Saaras** for ASR.
-   - If omitted (e.g. for evaluators running offline), Dhavni seamlessly operates in **Zero-Key Mode** using client-side Web Audio DSP and browser speech synthesis.
+   - When `SARVAM_API_KEY` is present, Dhvani automatically activates **Sarvam Bulbul** for authentic Indic voice synthesis and **Sarvam Saaras** for ASR.
+   - If omitted (e.g. for evaluators running offline), Dhvani seamlessly operates in **Zero-Key Mode** using client-side Web Audio DSP and browser speech synthesis.
 
 ---
 
@@ -114,7 +114,7 @@ Dhavni is configured for instant one-click deployment on Vercel:
 
 The core centerpiece is an interactive controlled comparison feeding the **exact same audio stream** into three parallel virtual voice agents:
 
-| Feature | Lane A: Standard Agent | Lane B: Fixed 2-Second Timer | Lane C: Dhavni (Adaptive) |
+| Feature | Lane A: Standard Agent | Lane B: Fixed 2-Second Timer | Lane C: Dhvani (Adaptive) |
 |---|---|---|---|
 | **Silence Timeout** | Fixed 700 ms | Fixed 2,000 ms | **Dynamic: $\text{clamp}(1.6 \times P_{90}, 900, 3500)$ ms** |
 | **Mid-Breath Pause (2.5s)** | ❌ **3+ Premature Cutoffs** | ❌ **Cutoff on 2.5s Pause** | ✅ **0 Cutoffs (Holds turn open)** |
@@ -144,7 +144,7 @@ $$\text{SEI} = \min\Big(100, \, \text{round}\big(45 \cdot f_{\text{pause}} + 35 
 ---
 
 ## 🩺 Clinical Safety & Guardrails
-1. **Strictly Non-Diagnostic:** Dhavni does not diagnose diseases. All vocal biometrics are supportive behavioral trends relative to the patient's own baseline.
+1. **Strictly Non-Diagnostic:** Dhvani does not diagnose diseases. All vocal biometrics are supportive behavioral trends relative to the patient's own baseline.
 2. **Deterministic Triage Rules:** Emergency cardiac and respiratory symptoms (`seene mein dard`, `gunde noppi`, `saans phoolna`, `chest pain`) trigger instant rule-based escalation with a human-in-the-loop notification banner.
 3. **Muted Playback:** Signal analysis is automatically paused during agent Text-to-Speech (TTS) playback to prevent acoustic echo and false self-interruption.
 4. **Noise Floor Calibration:** A 2-second ambient noise estimation establishes a local energy threshold to prevent ceiling fan drone (65–75 dB) from corrupting pause detection.

@@ -1,5 +1,5 @@
 """
-Dhavni Sarvam AI Integration Client
+Dhvani Sarvam AI Integration Client
 ------------------------------------
 Provides optional connectivity to Sarvam AI's state-of-the-art Indic voice models:
   - Saaras (Speech-to-Text for 10+ Indian languages)

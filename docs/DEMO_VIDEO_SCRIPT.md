@@ -1,4 +1,4 @@
-# Dhavni — 3-Minute YouTube Video Demonstration Script
+# Dhvani — 3-Minute YouTube Video Demonstration Script
 **Hackathon Track:** Healthcare Access — *India Runs on Voice* (Scaler × Wispr Flow)  
 **Team:** Team Dhvani (Sai Nikhil Vukka, Naseera Faiza Shaik, Prof. Suryakanth V Gangashetty)  
 **Strict Video Duration Limit:** $\le$ 3 minutes (180 seconds)  
@@ -32,7 +32,7 @@
 >  
 > *Every standard voice interface uses a fixed 700-millisecond silence timer. The tragic result? The machine cuts them off mid-sentence every single time.*  
 >  
-> *Wispr Flow revolutionized voice for fluent speakers with miraculous speed. But who speaks for the breathless? Meet **Dhavni**: the voice agent that waits for you."*
+> *Wispr Flow revolutionized voice for fluent speakers with miraculous speed. But who speaks for the breathless? Meet **Dhvani**: the voice agent that waits for you."*
 
 ---
 
@@ -43,8 +43,8 @@
 - Show the 3 lanes reacting to the exact same audio stream:
   - **Lane A (Fixed 700ms):** Flashes red 3 times (**3 False Cutoffs**).
   - **Lane B (Fixed 2000ms):** Cut off on the 2.5s breath pause + 2.0s of dead air on fluent turns.
-  - **Lane C (Dhavni):** Threshold number animates live ($1500\text{ ms} \rightarrow 2200\text{ ms} \rightarrow 3200\text{ ms}$), holding the turn open with **0 False Cutoffs**.
-- Click **"Why is Dhavni Waiting?"** to show the live inputs:
+  - **Lane C (Dhvani):** Threshold number animates live ($1500\text{ ms} \rightarrow 2200\text{ ms} \rightarrow 3200\text{ ms}$), holding the turn open with **0 False Cutoffs**.
+- Click **"Why is Dhvani Waiting?"** to show the live inputs:
   - Personal $P_{90}$ pause baseline ($1.6 \times P_{90}$)
   - Mid-clause syntactic bonus ($+600\text{ ms}$ because sentence ended without terminal verb *"hai"*)
   - Speech-effort compensation ($+400\text{ ms}$)
@@ -54,9 +54,9 @@
 >  
 > *Lane A’s fixed 700 ms timer cuts Kamla Devi off three separate times. Lane B’s 2-second timer still cuts her off during her 2.5-second breath pause, while introducing agonizing dead air during fluent speech.*  
 >  
-> *Now watch Lane C — Dhavni. Dhavni estimates Kamla’s personal 90th-percentile pause ($P_{90}$) online. Because her speech ended mid-clause without a terminal verb and her vocal effort was rising, Dhavni dynamically broadened its silence window to 3,200 ms.*  
+> *Now watch Lane C — Dhvani. Dhvani estimates Kamla’s personal 90th-percentile pause ($P_{90}$) online. Because her speech ended mid-clause without a terminal verb and her vocal effort was rising, Dhvani dynamically broadened its silence window to 3,200 ms.*  
 >  
-> *Zero false cutoffs on this test timeline. Dhavni held the channel open until she genuinely finished her thought."*
+> *Zero false cutoffs on this test timeline. Dhvani held the channel open until she genuinely finished her thought."*
 
 ---
 
@@ -66,7 +66,7 @@
 - Point to the 2-second ambient noise calibration banner (*-48 dB noise floor*).
 - Speak with deliberate breath pauses.
 - Show the **Dialogue State Stepper** advance: `LISTENING` $\rightarrow$ `EFFORT RISING` $\rightarrow$ `SIMPLIFIED`.
-- Click **"Replay Audio"** to hear Dhavni speak:  
+- Click **"Replay Audio"** to hear Dhvani speak:  
   *"घबराइए मत, मैं सुन रही हूँ। आराम से बताइए।"*  
   *(English Subtitle: "Don't worry, I am listening. Take your time.")*
 - Toggle language to **తెలుగు (Telugu)** to show the instant language shift:  
@@ -74,9 +74,9 @@
 - Highlight the **Haan / Nahi (Yes / No)** large touch buttons.
 
 **Spoken Voiceover (Presenter):**
-> *"In live mic mode, Dhavni first calibrates a 2-second ambient noise floor to reject ward ceiling fan hum.*  
+> *"In live mic mode, Dhvani first calibrates a 2-second ambient noise floor to reject ward ceiling fan hum.*  
 >  
-> *When our acoustic telemetry detects pause ratio exceeding 45%, Dhavni doesn’t rush the patient. It speaks calming reassurance in colloquial Hindi or Telugu:*  
+> *When our acoustic telemetry detects pause ratio exceeding 45%, Dhvani doesn’t rush the patient. It speaks calming reassurance in colloquial Hindi or Telugu:*  
 > *'Ghabraiye mat, main sun rahi hoon. Aaram se bataiye.'*  
 >  
 > *It instantly collapses complex open-ended questions into single-clause binary questions with large touch targets for breathless hands."*
@@ -90,14 +90,14 @@
 - Scroll to the **Clinician Intake Note (SOAP Card)**:
   - **S (Subjective):** Regional patient transcript + English translation.
   - **O (Objective):** Supportive speech trends against patient baseline (Speaking rate $1.2\text{ wps}$, Pause ratio $48\%$, Effort Index $72/100$, 2 cough bursts).
-  - Prominent disclaimer: *"Supportive speech trends only; Dhavni never diagnoses."*
+  - Prominent disclaimer: *"Supportive speech trends only; Dhvani never diagnoses."*
 - Click **"Download JSON"** (FHIR-aligned `ClinicalImpression`).
 - Click **"Read Back to Patient"** and show the patient voice-correction workflow: *"That's wrong"*.
 
 **Spoken Voiceover (Presenter):**
-> *"For safety, Dhavni never uses generative LLMs for medical triage. Deterministic keyword matching scans for acute red flags like 'seene mein dard' or 'oopiri aadatledu', immediately escalating priority to URGENT.*  
+> *"For safety, Dhvani never uses generative LLMs for medical triage. Deterministic keyword matching scans for acute red flags like 'seene mein dard' or 'oopiri aadatledu', immediately escalating priority to URGENT.*  
 >  
-> *For the OPD physician and community ASHA worker, Dhavni compiles a structured SOAP note. The subjective words are preserved in their native dialect with an English translation, accompanied by non-diagnostic vocal trend telemetry.*  
+> *For the OPD physician and community ASHA worker, Dhvani compiles a structured SOAP note. The subjective words are preserved in their native dialect with an English translation, accompanied by non-diagnostic vocal trend telemetry.*  
 >  
 > *With one tap, the note exports in standard FHIR-aligned JSON for Ayushman Bharat integration, while a patient readback verification ensures full informed consent."*
 
@@ -122,6 +122,6 @@
 
 ## 🏆 Checklist for Submitting
 1. Upload video to YouTube as **Unlisted** (or Public).
-2. Title: `Dhavni — The Voice Agent That Waits for You | Scaler × Wispr Flow Hackathon`
+2. Title: `Dhvani — The Voice Agent That Waits for You | Scaler × Wispr Flow Hackathon`
 3. Ensure duration is strictly under 3:00 (target: 2:45–2:50).
 4. Verify link plays cleanly in an incognito/logged-out window.

@@ -1,18 +1,18 @@
 """
-Dhavni Automated Test Suite
+Dhvani Automated Test Suite
 ---------------------------
 Verifies mathematical algorithms, clinical triage rules, and hackathon acceptance criteria.
 """
 
 import unittest
-from app.endpointing import DhavniEndpointingEngine
+from app.endpointing import DhvaniEndpointingEngine
 from app.telemetry import SpeechEffortAnalyzer
 from app.triage import ClinicalTriageEngine
 
 
-class TestDhavniEndpointing(unittest.TestCase):
+class TestDhvaniEndpointing(unittest.TestCase):
     def setUp(self):
-        self.engine = DhavniEndpointingEngine()
+        self.engine = DhvaniEndpointingEngine()
 
     def test_initial_default_threshold(self):
         """Before any pauses are observed, should use default P90 prior."""
@@ -128,8 +128,8 @@ class TestHackathonAcceptanceCriteria(unittest.TestCase):
         lane_b_cutoffs = sum(1 for p in kamla_pauses if p > 2000)
         self.assertGreaterEqual(lane_b_cutoffs, 1, "Lane B must trigger >= 1 false cutoff on the 2500ms breath pause")
 
-        # Lane C: Dhavni Adaptive Engine
-        engine = DhavniEndpointingEngine()
+        # Lane C: Dhvani Adaptive Engine
+        engine = DhvaniEndpointingEngine()
         lane_c_cutoffs = 0
         for p in kamla_pauses:
             engine.record_pause(p, speaker_role="patient")
@@ -137,7 +137,7 @@ class TestHackathonAcceptanceCriteria(unittest.TestCase):
             if p > thresh:
                 lane_c_cutoffs += 1
 
-        self.assertEqual(lane_c_cutoffs, 0, "Lane C (Dhavni) must produce ZERO cutoffs on Kamla Devi preset")
+        self.assertEqual(lane_c_cutoffs, 0, "Lane C (Dhvani) must produce ZERO cutoffs on Kamla Devi preset")
 
 
 class TestSarvamIntegration(unittest.TestCase):

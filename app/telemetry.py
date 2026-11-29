@@ -1,5 +1,5 @@
 """
-Dhavni Speech-Effort Telemetry Engine
+Dhvani Speech-Effort Telemetry Engine
 ------------------------------------
 Extracts objective acoustic and timing measurements from speech/silence
 timelines to quantify vocal effort relative to a patient's own baseline.
