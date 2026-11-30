@@ -196,11 +196,14 @@ def sarvam_tts(req: SarvamTtsRequest) -> Dict[str, Any]:
 
 # ==================== STATIC FRONTEND SERVING ====================
 
-# Serve static directory if index.html exists
 if (STATIC_DIR / "index.html").exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
     @app.api_route("/", methods=["GET", "HEAD"])
+    @app.api_route("/lab", methods=["GET", "HEAD"])
+    @app.api_route("/patient", methods=["GET", "HEAD"])
+    @app.api_route("/clinician", methods=["GET", "HEAD"])
+    @app.api_route("/architecture", methods=["GET", "HEAD"])
     def serve_frontend():
         return FileResponse(STATIC_DIR / "index.html")
 elif (BASE_DIR / "index.html").exists():
