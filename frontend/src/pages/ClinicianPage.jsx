@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AlertTriangle, Copy, Download, Volume2, Check } from 'lucide-react';
 import { useDhvani, DIALOGUE_COPY } from '../context/DhvaniContext';
+import { UI_TEXT } from '../i18n';
 
 export default function ClinicianPage() {
   const {
@@ -15,6 +16,7 @@ export default function ClinicianPage() {
     showToast,
   } = useDhvani();
 
+  const t = UI_TEXT[language] || UI_TEXT.en;
   const [planNote, setPlanNote] = useState(
     'Clinician review: verify vitals, SpO2, and symptom duration.'
   );
@@ -37,6 +39,10 @@ export default function ClinicianPage() {
     : language === 'hi'
     ? '"तीन दिन से सीने में दर्द और साँस फूलती है चलने पर।"'
     : '"Chest tightness and breathlessness for three days, worsens upon walking."';
+
+  const englishTranslation =
+    liveSoap?.subjective?.english_translation ||
+    'Translation: "Chest tightness and breathlessness for 3 days, worsens upon walking."';
 
   const copy = DIALOGUE_COPY[binaryStage]?.[language] || DIALOGUE_COPY.exertion_question[language];
   const activeSpoken =
@@ -204,7 +210,7 @@ Disclaimer: Supportive speech trends only; Dhvani never diagnoses.`;
       <section className={`surface-card p-6 sm:p-7 border-l-4 space-y-4 ${isUrgent ? 'border-l-orange-500' : 'border-l-teal-600'}`}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <h2 className="text-xl font-black text-slate-900">Clinician Intake Note (SOAP Format)</h2>
+            <h2 className="text-xl font-black text-slate-900">{t.soapTitle}</h2>
             <p className="text-xs text-slate-500">Auto-populated from patient voice intake and acoustic telemetry</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -213,14 +219,14 @@ Disclaimer: Supportive speech trends only; Dhvani never diagnoses.`;
               className="px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-teal-600" /> : <Copy className="w-3.5 h-3.5 text-slate-500" />}
-              <span>{copied ? 'Copied' : 'Copy SOAP'}</span>
+              <span>{copied ? 'Copied' : t.copySoap}</span>
             </button>
             <button
               onClick={handleDownloadFhir}
               className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download FHIR JSON</span>
+              <span>{t.downloadFhir}</span>
             </button>
           </div>
         </div>
@@ -229,6 +235,7 @@ Disclaimer: Supportive speech trends only; Dhvani never diagnoses.`;
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
             <strong className="text-slate-900 font-mono uppercase block">S — Subjective (Patient&apos;s Words)</strong>
             <p className="text-slate-900 font-black text-sm">{nativeSubjective}</p>
+            <p className="text-slate-500 italic text-xs">{englishTranslation}</p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 font-mono">

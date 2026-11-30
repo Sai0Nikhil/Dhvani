@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { BarChart3, User, FileText, Cpu, Home, RotateCcw, Volume2 } from 'lucide-react';
 import { useDhvani } from '../context/DhvaniContext';
+import { UI_TEXT } from '../i18n';
 
 export default function Navbar() {
   const {
@@ -13,12 +14,14 @@ export default function Navbar() {
     resetAll,
   } = useDhvani();
 
+  const t = UI_TEXT[language] || UI_TEXT.en;
+
   const navItems = [
-    { to: '/', label: 'Overview', icon: Home },
-    { to: '/lab', label: '3-Lane Lab', icon: BarChart3 },
-    { to: '/patient', label: 'Patient Kiosk', icon: User },
-    { to: '/clinician', label: 'Clinician SOAP', icon: FileText },
-    { to: '/architecture', label: 'Architecture', icon: Cpu },
+    { to: '/', label: t.navOverview, icon: Home },
+    { to: '/lab', label: t.navLab, icon: BarChart3 },
+    { to: '/patient', label: t.navPatient, icon: User },
+    { to: '/clinician', label: t.navClinician, icon: FileText },
+    { to: '/architecture', label: t.navArchitecture, icon: Cpu },
   ];
 
   const isSarvamActive = sarvamConfigured || Boolean(customSarvamKey);
@@ -38,7 +41,7 @@ export default function Navbar() {
                 Healthcare AI
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium">The voice agent that waits for you</p>
+            <p className="text-[11px] text-slate-500 font-medium">{t.tagline}</p>
           </div>
         </NavLink>
 
@@ -91,7 +94,7 @@ export default function Navbar() {
             title="View Voice Engine & Sarvam AI Integration"
           >
             <Volume2 className="w-3.5 h-3.5" />
-            <span>{isSarvamActive ? 'Voice: Sarvam AI' : 'Voice: Neural Indic'}</span>
+            <span>{isSarvamActive ? t.voiceSarvam : t.voiceNeural}</span>
           </button>
 
           <button

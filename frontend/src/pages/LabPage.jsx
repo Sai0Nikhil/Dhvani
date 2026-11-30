@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Mic, ChevronRight, ArrowRight } from 'lucide-react';
 import { useDhvani, PRESETS } from '../context/DhvaniContext';
+import { UI_TEXT } from '../i18n';
 
 export default function LabPage() {
   const {
@@ -17,6 +18,7 @@ export default function LabPage() {
     showToast,
   } = useDhvani();
 
+  const t = UI_TEXT[language] || UI_TEXT.en;
   const [mode, setMode] = useState('sim'); // 'sim' | 'live'
   const [speed, setSpeed] = useState(1.0);
   const [isRunning, setIsRunning] = useState(false);
@@ -254,10 +256,10 @@ export default function LabPage() {
               Three-Lane Controlled Benchmark
             </span>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
-              Standard voice AI interrupts breathless patients. Dhvani waits until they finish.
+              {t.labHeadline}
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Click <strong>Run 15s Comparison</strong> to feed the exact same audio stream from{' '}
+              Click <strong>{t.runComparison}</strong> to feed the exact same audio stream from{' '}
               <strong>{PRESETS[presetKey].name}</strong> into three parallel turn-taking engines.
             </p>
           </div>
@@ -271,7 +273,7 @@ export default function LabPage() {
               }`}
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>{isRunning ? 'Running Comparison...' : 'Run 15s Comparison'}</span>
+              <span>{isRunning ? t.runningComparison : t.runComparison}</span>
             </button>
 
             <div className="flex flex-wrap items-center gap-2">

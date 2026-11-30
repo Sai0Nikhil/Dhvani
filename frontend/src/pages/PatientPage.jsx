@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Mic, MicOff, Check, X, Volume2, ArrowRight, Send } from 'lucide-react';
 import { useDhvani, DIALOGUE_COPY } from '../context/DhvaniContext';
+import { UI_TEXT } from '../i18n';
 
 export default function PatientPage() {
   const {
@@ -19,6 +20,7 @@ export default function PatientPage() {
     showToast,
   } = useDhvani();
 
+  const t = UI_TEXT[language] || UI_TEXT.en;
   const [isRecording, setIsRecording] = useState(false);
   const [draftText, setDraftText] = useState('');
   const recognitionRef = useRef(null);
@@ -166,21 +168,21 @@ export default function PatientPage() {
             </div>
           </button>
           <span className="text-xs font-bold text-slate-600">
-            {isRecording ? 'Tap orb to finish speaking & analyze' : 'Tap orb to speak your symptoms live'}
+            {isRecording ? t.tapOrbStop : t.tapOrbSpeak}
           </span>
         </div>
 
         {/* Real Input / Live Transcript Box */}
         <form onSubmit={handleManualSubmit} className="space-y-2 text-left">
           <label className="text-[11px] font-mono font-bold uppercase text-slate-500 block">
-            Your Live Voice / Symptom Input (Any Language):
+            {t.inputLabel}
           </label>
           <div className="flex gap-2">
             <input
               type="text"
               value={draftText}
               onChange={(e) => setDraftText(e.target.value)}
-              placeholder='e.g. "I have chest pain and trouble breathing" or "seene mein dard" or "3 days fever"'
+              placeholder='e.g. "I have chest pain and trouble breathing" or "seene mein dard" or "gunde noppi"'
               className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-teal-500"
             />
             <button
@@ -189,7 +191,7 @@ export default function PatientPage() {
               className="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>{isProcessingIntake ? 'Analyzing...' : 'Analyze'}</span>
+              <span>{isProcessingIntake ? t.analyzingBtn : t.analyzeBtn}</span>
             </button>
           </div>
           {liveTranscript && (
@@ -215,7 +217,7 @@ export default function PatientPage() {
               className="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition"
             >
               <Volume2 className="w-4 h-4 text-teal-600" />
-              <span>Listen / Replay Voice</span>
+              <span>{t.replayVoice}</span>
             </button>
           </div>
         </div>
@@ -244,7 +246,7 @@ export default function PatientPage() {
               to="/clinician"
               className="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition"
             >
-              <span>View Generated Doctor SOAP Note</span>
+              <span>{t.viewSoap}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

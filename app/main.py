@@ -164,12 +164,48 @@ def process_autonomous_intake(req: IntakeProcessRequest) -> Dict[str, Any]:
         speech_effort_index=effort_idx,
         speaker_role=req.speaker_role,
     )
+    gloss_map = {
+        "seene mein dard": "chest pain",
+        "सीने में दर्द": "chest pain",
+        "gunde noppi": "chest pain",
+        "గుండె నొప్పి": "chest pain",
+        "ఛాతీలో నొప్పి": "chest pain",
+        "saans phoolti hai": "shortness of breath",
+        "saans phoolti": "shortness of breath",
+        "साँस फूलती": "shortness of breath",
+        "aayasam": "breathlessness",
+        "ఆయాసం": "breathlessness",
+        "oopiri aadatledu": "difficulty breathing",
+        "bukhar": "fever",
+        "बुखार": "fever",
+        "jwaram": "fever",
+        "జ్వరం": "fever",
+        "khansi": "cough",
+        "खांसी": "cough",
+        "daggu": "cough",
+        "దగ్గు": "cough",
+        "teen din se": "for three days",
+        "moodu rojula nunchi": "for three days",
+        "chalne par": "upon walking",
+        "nadavatam valla": "upon walking",
+        "chakkar": "dizziness",
+        "aur": "and",
+        "mariyu": "and",
+    }
+    english_gloss = req.transcript
+    lowered = english_gloss.lower()
+    matched_glosses = [eng for src, eng in gloss_map.items() if src in lowered]
+    if matched_glosses:
+        # Preserve original text if mostly English, otherwise build readable clinical gloss
+        unique_glosses = list(dict.fromkeys(matched_glosses))
+        english_gloss = f"Reported symptoms: {', '.join(unique_glosses)} (Original: \"{req.transcript}\")"
+
     soap_doc = triage_engine.generate_soap_note(
         patient_name=req.patient_name,
         patient_age=req.patient_age,
         patient_gender=req.patient_gender,
         transcript_native=req.transcript,
-        transcript_en=req.transcript,
+        transcript_en=english_gloss,
         telemetry=telemetry,
         language=req.language,
     )
