@@ -105,7 +105,7 @@
 
 ### Scene 5: Honest Limits, Zero-Key Docker & Closing (2:25 – 2:50) [25s]
 **Visual:**
-- Switch briefly to terminal: run `python3 -m unittest app/test_dhavni.py` showing **12 tests passing in 0.02s**.
+- Switch briefly to terminal: run `python3 -m unittest app/test_dhvani.py` showing **12 tests passing in 0.02s**.
 - Show the header badge: `Voice: Browser (Zero-Key)` and `Voice: Sarvam AI (Bulbul)`.
 - Show the closing screen.
 
