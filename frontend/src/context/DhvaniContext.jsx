@@ -101,6 +101,10 @@ export function DhvaniProvider({ children }) {
   const [binaryStage, setBinaryStage] = useState('exertion_question');
   const [customCorrection, setCustomCorrection] = useState('');
   const [benchmarkDone, setBenchmarkDone] = useState(false);
+  const [liveTranscript, setLiveTranscript] = useState('');
+  const [liveSoap, setLiveSoap] = useState(null);
+  const [liveReply, setLiveReply] = useState(null);
+  const [isProcessingIntake, setIsProcessingIntake] = useState(false);
   const [effortMetrics, setEffortMetrics] = useState({
     rate: 1.2,
     pauseRatio: 48,
@@ -263,11 +267,65 @@ export function DhvaniProvider({ children }) {
     playStageAudio('summary_confirmation', language);
   };
 
+  const processAutonomousIntake = async (transcriptText, recordedEvents = [], patientInfo = {}) => {
+    const cleanText = (transcriptText || '').trim();
+    if (!cleanText) {
+      showToast('Please speak or enter your symptoms first.');
+      return null;
+    }
+
+    setIsProcessingIntake(true);
+    setLiveTranscript(cleanText);
+    try {
+      const resp = await fetch('/api/intake/process', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patient_name: patientInfo.name || 'OPD Patient',
+          patient_age: patientInfo.age || 45,
+          patient_gender: patientInfo.gender || 'Unspecified',
+          transcript: cleanText,
+          events: recordedEvents,
+          language,
+          speaker_role: speakerRole,
+        }),
+      });
+      if (!resp.ok) throw new Error('Intake processing failed');
+      const data = await resp.json();
+
+      setLiveSoap(data.soap);
+      setLiveReply(data.reply);
+      setBinaryStage('exertion_question');
+      setEffortMetrics({
+        rate: data.telemetry.speaking_rate_wps ?? 1.4,
+        pauseRatio: data.telemetry.pause_to_speech_ratio_pct ?? 35,
+        breathGroup: data.telemetry.avg_breath_group_sec ?? 2.1,
+        coughs: data.telemetry.cough_count ?? 0,
+        effortIndex: data.telemetry.speech_effort_index ?? 25,
+        p90: data.endpointing.p90_pause_ms ?? 1100,
+        finalWait: data.endpointing.final_wait_ms ?? 1760,
+      });
+
+      const priority = data.soap?.assessment?.suggested_priority || 'ROUTINE';
+      showToast(`Autonomous intake processed — Priority: ${priority}`);
+      playStageAudio('exertion_question', language);
+      return data;
+    } catch {
+      showToast('Could not reach backend intake engine.');
+      return null;
+    } finally {
+      setIsProcessingIntake(false);
+    }
+  };
+
   const resetAll = () => {
     stopAudio();
     setBinaryStage('exertion_question');
     setCustomCorrection('');
     setBenchmarkDone(false);
+    setLiveTranscript('');
+    setLiveSoap(null);
+    setLiveReply(null);
     showToast('Session and pause baseline reset');
   };
 
@@ -286,6 +344,11 @@ export function DhvaniProvider({ children }) {
         setCustomCorrection,
         benchmarkDone,
         setBenchmarkDone,
+        liveTranscript,
+        liveSoap,
+        liveReply,
+        isProcessingIntake,
+        processAutonomousIntake,
         effortMetrics,
         setEffortMetrics,
         sarvamConfigured,

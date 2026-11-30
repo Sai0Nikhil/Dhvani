@@ -129,6 +129,127 @@ def generate_soap(req: SoapRequest) -> Dict[str, Any]:
     )
 
 
+class IntakeProcessRequest(BaseModel):
+    patient_name: str = Field(default="OPD Patient")
+    patient_age: int = Field(default=45)
+    patient_gender: str = Field(default="Unspecified")
+    transcript: str
+    events: List[TimelineEvent] = Field(default_factory=list)
+    language: str = Field(default="en")
+    speaker_role: str = Field(default="patient")
+
+
+@app.post("/api/intake/process")
+def process_autonomous_intake(req: IntakeProcessRequest) -> Dict[str, Any]:
+    """
+    Runs the complete autonomous voice intake pipeline on real user speech/text:
+    1. Objective Speech-Effort Telemetry
+    2. Online P90 Adaptive Endpointing
+    3. Deterministic Clinical Red-Flag Triage & SOAP/FHIR generation
+    4. Context-aware conversational response in the patient's language
+    """
+    raw_events = [ev.model_dump() for ev in req.events]
+    if not raw_events:
+        word_count = max(len(req.transcript.split()), 1)
+        raw_events = [{"type": "speech", "duration_ms": word_count * 450, "text": req.transcript}]
+
+    for ev in raw_events:
+        if ev.get("type") == "pause" and not ev.get("is_final"):
+            endpointing_engine.record_pause(ev.get("duration_ms", 0), speaker_role=req.speaker_role)
+
+    telemetry = telemetry_analyzer.analyze_timeline(raw_events)
+    effort_idx = telemetry.get("speech_effort_index", 0)
+    endpointing = endpointing_engine.compute_wait_threshold(
+        partial_transcript=req.transcript,
+        speech_effort_index=effort_idx,
+        speaker_role=req.speaker_role,
+    )
+    soap_doc = triage_engine.generate_soap_note(
+        patient_name=req.patient_name,
+        patient_age=req.patient_age,
+        patient_gender=req.patient_gender,
+        transcript_native=req.transcript,
+        transcript_en=req.transcript,
+        telemetry=telemetry,
+        language=req.language,
+    )
+
+    assessment = soap_doc["soap"]["A"]
+    priority = assessment["suggested_priority"]
+    soap = {
+        "patient_header": soap_doc["patient"],
+        "subjective": soap_doc["soap"]["S"],
+        "objective": soap_doc["soap"]["O"],
+        "assessment": {
+            "suggested_priority": priority,
+            "matched_flags": assessment.get("flagged_symptoms", []),
+            "action_notice": (
+                "Alerting human clinician immediately. Prioritize for immediate OPD triage / ECG."
+                if priority == "URGENT"
+                else "Specific symptom flag detected. Routine clinician queue with note alert."
+                if priority == "ELEVATED"
+                else "Standard clinical intake queue."
+            ),
+        },
+        "fhir_resource": soap_doc["fhir_resource"],
+    }
+    high_effort = effort_idx >= 45
+
+    if priority == "URGENT":
+        replies = {
+            "hi": {
+                "spoken": "घबराइए मत, मैं सुन रही हूँ। मैंने आपके सीने के दर्द को तुरंत नोट कर लिया है।",
+                "question": "क्या चलते समय या सीढ़ियाँ चढ़ते समय यह तकलीफ बढ़ती है?",
+            },
+            "te": {
+                "spoken": "తొందర లేదు, నేను వింటున్నాను. మీ ఛాతీ నొప్పి వివరాలను వెంటనే నమోదు చేశాను.",
+                "question": "నడుస్తున్నప్పుడు లేదా మెట్లు ఎక్కుతున్నప్పుడు ఈ నొప్పి లేదా ఆయాసం పెరుగుతుందా?",
+            },
+            "en": {
+                "spoken": "Don't worry, I am listening carefully. I have flagged your chest symptoms as urgent.",
+                "question": "Does this discomfort worsen when walking or climbing stairs?",
+            },
+        }
+    elif high_effort or priority == "ELEVATED":
+        replies = {
+            "hi": {
+                "spoken": "आराम से सांस लीजिए, मैं आपका इंतजार कर रही हूँ। मैंने आपके लक्षण दर्ज कर लिए हैं।",
+                "question": "क्या यह समस्या पिछले कुछ दिनों से लगातार बनी हुई है?",
+            },
+            "te": {
+                "spoken": "నిదానంగా ఊపిరి తీసుకోండి, నేను మీ కోసం వేచి ఉన్నాను. మీ లక్షణాలు నమోదు చేశాను.",
+                "question": "ఈ సమస్య గత కొన్ని రోజులుగా కొనసాగుతోందా?",
+            },
+            "en": {
+                "spoken": "Take your time and breathe comfortably. I have recorded your symptoms.",
+                "question": "Have these symptoms been ongoing for the past few days?",
+            },
+        }
+    else:
+        replies = {
+            "hi": {
+                "spoken": "धन्यवाद, मैंने आपकी बात पूरी तरह सुन और दर्ज कर ली है।",
+                "question": "क्या आप चाहते हैं कि मैं यह विवरण डॉक्टर के पास भेज दूँ?",
+            },
+            "te": {
+                "spoken": "ధన్యవాదాలు, మీరు చెప్పిన వివరాలు స్పష్టంగా నమోదు చేయబడ్డాయి.",
+                "question": "ఈ వివరాలను నేను డాక్టర్ గారికి పంపవచ్చా?",
+            },
+            "en": {
+                "spoken": "Thank you, I captured everything you shared clearly.",
+                "question": "Should I send this clinical summary to the doctor's queue now?",
+            },
+        }
+
+    reply = replies.get(req.language, replies["en"])
+    return {
+        "telemetry": telemetry,
+        "endpointing": endpointing,
+        "soap": soap,
+        "reply": reply,
+    }
+
+
 @app.get("/api/presets")
 def get_presets() -> Dict[str, Any]:
     """Provides benchmark presets for the three-lane comparison demo."""
