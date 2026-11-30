@@ -14,7 +14,7 @@
 
 | Deliverable | Status / Link | Description |
 | :--- | :--- | :--- |
-| **1. Public GitHub Repo** | [GitHub Repository](https://github.com/vukkasainikhil/dhvani) | Production source code, Docker container, 12 passing unit tests, and documentation. |
+| **1. Public GitHub Repo** | [GitHub Repository](https://github.com/Sai0Nikhil/dhvani) | Production source code, Docker container, 12 passing unit tests, and documentation. |
 | **2. YouTube Demo Video ($\le$ 3 min)** | [Demo Video Script & Cues](./docs/DEMO_VIDEO_SCRIPT.md) | Structured 2m 45s demonstration with Indic neural voiceover and burned-in subtitles. |
 | **3. Pitch Deck PDF ($\le$ 10 MB)** | [**Download Dhvani Pitch Deck (PDF)**](./Dhvani_Pitch_Deck.pdf) | 4-slide executive widescreen deck covering Problem, Users, Safety, and Launch (612 KB). |
 | **4. Live Interactive Link** | Vercel Serverless Ready (`vercel.json`, `api/index.py`) | Interactive Web Audio DSP prototype with optional Sarvam AI Indic Voice streaming. |
@@ -183,7 +183,7 @@ Disclaimer: Supportive speech trends only; Dhvani never diagnoses.
 ### Run with Docker Compose:
 ```bash
 # Clone the repository
-git clone https://github.com/vukkasainikhil/dhvani.git
+git clone https://github.com/Sai0Nikhil/dhvani.git
 cd dhvani
 
 # Start the application container
